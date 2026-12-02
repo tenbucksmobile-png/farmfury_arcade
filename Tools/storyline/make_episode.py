@@ -1365,8 +1365,10 @@ WRAP_DIR = VIDEO_DIR / "Episodes" / "singles"
 
 
 def wrap_video(ffmpeg, src, out_dir=None, arcade_only=False, end_music=None, end_music_start=0.0, stampede_only=False,
-               opener=True):
-    """end_music/end_music_start: the end card's music track and where in it to start (looped), e.g. to carry
+               opener=True, single_game_card=False):
+    """single_game_card (2026-12-02, gameplay shorts): the end card shows only that game's logo (arcade_only /
+    stampede_only) instead of the three-game card.
+    end_music/end_music_start: the end card's music track and where in it to start (looped), e.g. to carry
     a gameplay short's world music on under the end card instead of switching to the theme."""
     """An already-finished video (e.g. Video/Narrated/*.mp4, with its own voices and music) given the episodes'
     framing: centred on a blurred copy of itself (if not already 9:16), the end card crossfaded on after it with
@@ -1380,7 +1382,10 @@ def wrap_video(ffmpeg, src, out_dir=None, arcade_only=False, end_music=None, end
         end_png = work / "end_card.png"
         # Every video ends on the three-game card (user, 2026-11-22: "all must end with this card for consistency");
         # arcade_only/stampede_only only still choose the music/opener elsewhere, not the card.
-        build_end_card(end_png, cannonfire=True)
+        if single_game_card:
+            build_end_card(end_png, arcade_only=arcade_only, stampede_only=stampede_only)
+        else:
+            build_end_card(end_png, cannonfire=True)
         end_start = body_s - END_CARD_XFADE
         total = end_start + card_s
         frames = int(card_s * FPS)

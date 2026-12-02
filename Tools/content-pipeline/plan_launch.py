@@ -286,6 +286,16 @@ CAPTIONS = {
     ("Frozen Tundra", 3): "A race across the ice to the flag 🏁❄️",
     ("Frozen Tundra", 4): "Horace lobs horseshoes all the way to the finish 🐴❄️",
     ("Frozen Tundra", 5): "Gerald blows the robots back through the snow 🦃🌬️❄️",
+    ("Watermill Village", 1): "Ducky sprays the robots out of the way, all the way to the flag 🦆💦",
+    ("Watermill Village", 2): "Cluck lobs eggs at the robots and races to the finish 🥚🐔",
+    ("Watermill Village", 3): "Woolly makes a cloud out of wool and walks right over the gaps ☁️🐑",
+    ("Watermill Village", 4): "Horace's horseshoe never misses 🐴🎯",
+    ("Watermill Village", 5): "Three stars for Gerald in Watermill Village ⭐⭐⭐🦃",
+    ("Sky Islands", 1): "Gerald hitches a ride on a tornado 🌪️🦃",
+    ("Sky Islands", 2): "Billy hops from cloud to cloud above the robots ☁️🐐",
+    ("Sky Islands", 3): "Horace throws horseshoes way up in the sky 🐴☁️",
+    ("Sky Islands", 4): "Ducky dodges the storm clouds and makes it home 🦆⚡",
+    ("Sky Islands", 5): "Woolly runs the whole sky to the finish flag 🐑🏁",
 }
 GP_TAGS = ["#farmfury", "#mobilegame", "#arcadegame", "#mazegame", "#retrogaming"]
 ST_TAGS = ["#farmfury", "#farmfurystampede", "#mobilegame", "#platformer", "#farmanimals"]

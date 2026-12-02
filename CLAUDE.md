@@ -7032,3 +7032,19 @@ keep older episodes unchanged). This supersedes the 2026-11-22 "opener kept on t
 - **Meta automation notes:** upload copies must be under 10 MB (720p copies in `Episodes/meta_upload/`); the
   composer's date field accepts typed `dd/mm/yyyy`; Facebook post edits open a new page and Facebook wipes
   localStorage, so pass data between pages via `window.name`; Instagram reel edits are an in-page dialog.
+
+**Stampede gameplay shorts, Watermill Village + Sky Islands (2026-12-02, later).** New rule (user): the game logo
+appears only on the final end card. `make_gameplay_short.py --no-bar-logo` makes the bottom bar text only
+(`make_shorts.CTA_LOGO`) and passes `single_game_card=True` to `make_episode.wrap_video`, which then builds the
+Stampede-only end card instead of the three-game card. Use with `--fast-start` for all new Stampede gameplay shorts:
+`python make_gameplay_short.py <session> --game stampede --world N --fast-start --no-bar-logo --start S --seconds 11
+--hook "..." --name ...`. Both sessions were Play Store builds (no markers); windows were picked from 1-2 s cropped
+frame sheets, avoiding death/revive screens. Filed in `Episodes/singles/Watermill Village/` (Ducky spout, Cluck eggs,
+Woolly cloud, Horace horseshoe, Gerald three stars; session `20261202-193503`) and `Episodes/singles/Sky Islands/`
+(note the plural, it must match `plan_launch.STAMPEDE_WORLDS`: Gerald tornado, Billy cloud hop, Horace horseshoes,
+Ducky home, Woolly sky run; session `20261202-195120`). Captions added to `plan_launch.CAPTIONS`; the plan puts them
+on the 07:30 mornings of 18-22 Dec and 23-27 Dec. If `record_session.py`'s conversion is interrupted, `video.mp4`
+has no moov atom: wait for its ffmpeg to finish or re-run `normalize_video.py <session>`.
+- **Loaded:** YouTube, all ten at 07:30 on their days (titles/descriptions from the plan, not made for kids).
+- **Not loaded yet:** Facebook/Instagram (20:00 on 18-27 Dec; the 18 Dec reel was uploaded in the composer but never
+  scheduled, so nothing is pending there) and TikTok (10-day limit; goes in with its next batch).

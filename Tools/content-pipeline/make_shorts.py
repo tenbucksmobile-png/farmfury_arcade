@@ -178,6 +178,7 @@ def fit_font(draw, text, box, max_size=120, min_size=56):
 CTA_TITLE = "FREE ON GOOGLE PLAY"
 CTA_SUBTITLE = "FARM FURY: ARCADE"
 FRANCHISE = False      # set by --franchise: no intro/end card/fades here, both stores in the CTA
+CTA_LOGO = True        # False: the bottom bar is text only (the game logo then appears on the end card only)
 
 
 def build_overlay(hook, path):
@@ -200,6 +201,8 @@ def build_overlay(hook, path):
     logo_size, logo_top = logo.width, CTA_TOP + (170 - logo.height) // 2
     title, subtitle = CTA_TITLE, CTA_SUBTITLE
     gap = 24
+    if not CTA_LOGO:
+        logo_size, gap = 0, 0
     for big in range(78, 40, -2):   # shrink until logo + text fit inside the frame with a margin
         cta_font = ImageFont.truetype(str(FONT), big)
         small_font = ImageFont.truetype(str(FONT), round(big * 52 / 78))
@@ -207,7 +210,8 @@ def build_overlay(hook, path):
         if logo_size + gap + text_w <= W - 80:
             break
     left = int((W - (logo_size + gap + text_w)) / 2)
-    overlay.alpha_composite(logo, (left, logo_top))
+    if CTA_LOGO:
+        overlay.alpha_composite(logo, (left, logo_top))
     text_x = left + logo_size + gap
     draw.text((text_x, CTA_TOP + 18), title, font=cta_font, fill=ACCENT_FILL, stroke_width=6, stroke_fill=STROKE_FILL)
     draw.text((text_x, CTA_TOP + 104), subtitle, font=small_font, fill=TEXT_FILL, stroke_width=5, stroke_fill=STROKE_FILL)

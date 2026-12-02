@@ -168,6 +168,8 @@ def main():
     p.add_argument("--hook", required=True, help="on-screen headline during gameplay")
     p.add_argument("--name", required=True)
     p.add_argument("--game", choices=["arcade", "stampede"], default="arcade")
+    p.add_argument("--no-bar-logo", action="store_true",
+                   help="bottom bar text only, and the end card shows only this game's logo (user, 2026-12-02)")
     p.add_argument("--fast-start", action="store_true",
                    help="no opener and no world badge: gameplay from the first frame, FAST_START_TEXT on screen "
                         "for the first FAST_START_SECONDS, then the hook (17 Nov 2026 analytics: most viewers "
@@ -185,6 +187,7 @@ def main():
     ms.FRANCHISE = True                      # no fades/end card in the body: the wrapper adds them
     ms.CTA_TITLE = "FARM FURY: STAMPEDE" if GAME == "stampede" else "FARM FURY: ARCADE"
     ms.CTA_SUBTITLE = "FREE ON APP STORE & GOOGLE PLAY"
+    ms.CTA_LOGO = not args.no_bar_logo
     if GAME == "stampede":
         ms.LOGO = HERE.parent / "storyline/assets/stampede-logo.png"
         make_episode.use_cannonfire_opener()   # Stampede era: the opener shows Cannonfire too
@@ -217,7 +220,8 @@ def main():
             end_at = lead + args.seconds - make_episode.END_CARD_XFADE
             end_kw = {"end_music": track, "end_music_start": (music_pos[0] - lead + end_at) % music_pos[1]}
         make_episode.wrap_video(ffmpeg, body, out_dir=out_dir, arcade_only=GAME == "arcade",
-                                stampede_only=GAME == "stampede", opener=not args.fast_start, **end_kw)
+                                stampede_only=GAME == "stampede", opener=not args.fast_start,
+                                single_game_card=args.no_bar_logo, **end_kw)
 
     info = {"hook": args.hook, "clip": [args.start, args.start + args.seconds], "world": args.world, "game": GAME,
             "fast_start": args.fast_start,
