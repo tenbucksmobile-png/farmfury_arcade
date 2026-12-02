@@ -149,18 +149,30 @@ ST_SINGLE_ORDER = ["ab_cluck", "ts_pick_your_animal", "ab_bessie", "ts_secret_ro
                    "ab_woolly", "ts_boss_fight", "ab_ducky", "ts_world_unlocked", "ab_horace", "ab_gerald", "ab_billy"]
 ST_SINGLE_FROM_DAY = 32                  # Wed 9 Dec, the day after Ep 10
 ST_REVIEW_DAYS = [33, 37, 41, 45, 49]    # Thu 10, Mon 14, Fri 18, Tue 22, Sat 26 Dec (midday)
-ST_REVIEWS = {
-    1: ("scout_review_stampede_01.mp4", "A Robot Reviews Farm Fury: Stampede",
-        "The Scout is back, and this time Cluck and Bessie talk back 🤖🐔🐄"),
-    2: ("scout_review_stampede_02.mp4", "A Robot Rates the Stampede Powers",
-        "Eggs, wool clouds, mud... the Scout has complaints 🥚☁️🐐"),
-    3: ("scout_review_stampede_03.mp4", "A Robot Tours the Six Lands",
-        "Six lands, and the Scout wants every one of them back 🗺️🤖"),
-    4: ("scout_review_stampede_04.mp4", "A Robot Defends the Bosses",
+ST_REVIEWS = {   # The Drifter Reviews (2026-12-02) replaced the Scout's Stampede season; same titles and days.
+    1: ("drifter_review_stampede_01.mp4", "A Robot Reviews Farm Fury: Stampede",
+        "The Drifter reviews Stampede... from a very safe distance 🤖🐔🐄"),
+    2: ("drifter_review_stampede_02.mp4", "A Robot Rates the Stampede Powers",
+        "Eggs, wool clouds, mud... the Drifter left early 🥚☁️🐐"),
+    3: ("drifter_review_stampede_03.mp4", "A Robot Tours the Six Lands",
+        "Six lands, and the Drifter says do NOT come to the Mothership 🗺️🤖"),
+    4: ("drifter_review_stampede_04.mp4", "A Robot Defends the Bosses",
         "Three hits, and every boss wobbles. Don't tell anyone 🤫🤖"),
-    5: ("scout_review_stampede_05.mp4", "The Verdict: Is Farm Fury: Stampede Worth It?",
+    5: ("drifter_review_stampede_05.mp4", "The Verdict: Is Farm Fury: Stampede Worth It?",
         "The honest facts for grown-ups... and Cluck has the final word ⭐⭐⭐⭐⭐"),
 }
+# Cluck & Bessie Review (2026-12-02): the heroes review their own games, ~25 s, no opener. Story order: Arcade, then
+# Stampede. Afternoon queue from Sat 19 Dec (day 42), clear of the Drifter review days.
+CB_REVIEW_DAYS = {42: "A1", 44: "A2", 47: "A3", 51: "S1", 53: "S2", 56: "S3"}
+CB_REVIEWS = {
+    "A1": ("Farm Fury: Arcade", "We Reviewed Our Own Game", "Cluck and Bessie review the game they star in 🐔🐄 Eleven out of ten?"),
+    "A2": ("Farm Fury: Arcade", "Eight Animals, Eight Powers", "Eight animals, eight powers. Which one are you? 👇"),
+    "A3": ("Farm Fury: Arcade", "The Honest Bit, For Grown-Ups", "Bessie gives parents the honest facts: what's free, what costs money, and the ads 👨‍👩‍👧"),
+    "S1": ("Farm Fury: Stampede", "We Chased The Robots Home", "The robots ran home, so the farm went after them 🐔🐄🤖"),
+    "S2": ("Farm Fury: Stampede", "Secrets, Crystal Apples And Big Wobbly Bosses", "Every level hides a secret. Bonk, bonk, BONK! 🍎"),
+    "S3": ("Farm Fury: Stampede", "The Honest Bit: Stampede", "Bessie's honest facts for parents, part two 👨‍👩‍👧"),
+}
+CB_TAGS = ["#farmfury", "#farmfurygames", "#gamereview", "#farmanimals", "#familygames"]
 # The 18 Kling-reuse true shorts (make_true_short.py, 2026-11-22): one a day in the free 12:00 slot from Sat 5 Dec
 # (day 28), power reveals first. Caption body and hook come from each video's .json.
 TS_ORDER = ([f"ts_power_{c}" for c in ("cluck", "bessie", "percy", "woolly", "ducky", "horace", "gerald", "billy")]
@@ -187,6 +199,10 @@ CAROUSELS = {
                    "8 free phone wallpapers 📱 Save your favourite and tell us which one you picked!"),
     "trading_cards": ("Farm Fury Trading Cards: Series 1",
                       "Eight animals, eight cards. Power, speed, agility, smarts... which card would you pull first? 👇"),
+    "robot_cards": ("Farm Fury Robot Cards: Series 1",
+                    "The other side of the field: eight robot cards. Animals or robots, which side are you on? 👇"),
+    "robot_cards_s2": ("Farm Fury Robot Cards: Series 2, The Bosses",
+                       "The big ones from Farm Fury: Stampede. Which boss is the toughest? 👇"),
     "which_animal": ("Which Farm Fury Animal Are You?",
                      "Eight farm animals, eight powers. Swipe through and tell us which one you are 👇"),
     "parents": ("Farm Fury: A Quick Guide for Parents",
@@ -199,7 +215,7 @@ CAROUSELS = {
                "Swap animals in the right order for a COMBO 🔁💥 Save this for your next run!"),
 }
 CAROUSEL_ORDER = ["trading_cards", "story_so_far", "parents", "lookbook", "wanted", "power_reveals",
-                  "worlds", "wallpapers", "combos", "robots", "which_animal"]
+                  "robot_cards", "worlds", "robot_cards_s2", "wallpapers", "combos", "robots", "which_animal"]
 CAR_TAGS = ["#farmfury", "#farmfurygames", "#mobilegames", "#familygames", "#farmanimals"]
 TS_TAGS = ["#farmfury", "#farmfurygames", "#cartoon", "#farmanimals", "#familygames"]
 ST_REVIEW_TAGS = ["#farmfury", "#farmfurystampede", "#gamereview", "#mobilegame", "#funny"]
@@ -370,14 +386,31 @@ def stampede_review(n):
     video = REVIEWS_DIR / file
     if not video.exists():
         return None
-    return {"kind": f"The Scout Reviews: Stampede {n}", "video": video,
-            "caption": (f"THE SCOUT REVIEWS: STAMPEDE {n}/5 | {title}\n{body}\n\n{STAMPEDE_CTA}\n\n"
+    return {"kind": f"The Drifter Reviews: Stampede {n}", "video": video,
+            "caption": (f"THE DRIFTER REVIEWS: STAMPEDE {n}/5 | {title}\n{body}\n\n{STAMPEDE_CTA}\n\n"
                         f"{' '.join(ST_REVIEW_TAGS)}"),
-            "yt_title": f"{title} | The Scout Reviews",
-            "yt_desc": (f"{body}\n\nThe Scout Reviews: Stampede, part {n} of 5. A Farm Fury team production.\n\n"
+            "yt_title": f"{title} | The Drifter Reviews",
+            "yt_desc": (f"{body}\n\nThe Drifter Reviews: Stampede, part {n} of 5. A Farm Fury team production.\n\n"
                         f"Play free:\n{store_links(ST_REVIEW_TAGS, 'stampede')}"),
             "note": "TikTok: AI-generated label on. YouTube: add to the \"The Scout Reviews\" playlist.",
-            "short": f"Scout Reviews Stampede {n}: {title}"}
+            "short": f"Drifter Reviews Stampede {n}: {title}"}
+
+
+def cb_review(key):
+    game, title, body = CB_REVIEWS[key]
+    video = VIDEO / "cluck_bessie_reviews" / f"cb_review_{key}.mp4"
+    if not video.exists():
+        return None
+    stampede = key.startswith("S")
+    return {"kind": f"Cluck & Bessie Review {key}", "video": video,
+            "caption": (f"CLUCK & BESSIE REVIEW | {title}" + chr(10) + body + chr(10) * 2
+                        + (STAMPEDE_CTA if stampede else ARCADE_CTA) + chr(10) * 2 + " ".join(CB_TAGS)),
+            "yt_title": f"{title} | Cluck & Bessie Review",
+            "yt_desc": (body + chr(10) * 2 + f"Cluck & Bessie review {game}. A Farm Fury team production."
+                        + chr(10) * 2 + "Play free:" + chr(10)
+                        + store_links(CB_TAGS, "stampede" if stampede else "arcade")),
+            "note": "TikTok: AI-generated label on. YouTube: add to a 'Cluck & Bessie Review' playlist.",
+            "short": f"Cluck & Bessie Review {key}: {title}"}
 
 
 def cosmetic(key):
@@ -423,6 +456,8 @@ def resolve(slot):
         return stampede_review(slot[1])
     if slot[0] == "ts":
         return true_short(slot[1])
+    if slot[0] == "cb":
+        return cb_review(slot[1])
     if slot[0] == "car":
         return carousel(slot[1])
     return gameplay(slot[1], slot[2])
@@ -432,7 +467,9 @@ def label(slot):
     if slot[0] == "review":
         return f"The Scout Reviews {slot[1]}: {REVIEWS[slot[1]][1]}"
     if slot[0] == "streview":
-        return f"The Scout Reviews: Stampede {slot[1]}: {ST_REVIEWS[slot[1]][1]}"
+        return f"The Drifter Reviews: Stampede {slot[1]}: {ST_REVIEWS[slot[1]][1]}"
+    if slot[0] == "cb":
+        return f"Cluck & Bessie Review {slot[1]}: {CB_REVIEWS[slot[1]][1]}"
     if slot[0] == "ts":
         return f"{slot[1]} (true short)"
     if slot[0] == "car":
@@ -448,6 +485,7 @@ def build_days(start):
     st_singles = [("st", k) for k in ST_SINGLE_ORDER]
     midday = dict(MIDDAY)
     midday.update({day_n: ("streview", n) for n, day_n in enumerate(ST_REVIEW_DAYS, 1)})
+    midday.update({day_n: ("cb", key) for day_n, key in CB_REVIEW_DAYS.items()})
     true_shorts = [("ts", k) for k in TS_ORDER]
     carousels = [("car", k) for k in CAROUSEL_ORDER]
     # From TWO_A_DAY_FROM_DAY: no video at midday any more. Reviews and true shorts that would have gone there join

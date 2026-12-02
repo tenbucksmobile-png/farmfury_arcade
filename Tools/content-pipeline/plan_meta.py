@@ -81,8 +81,12 @@ def group(kind):
         return "Story single"
     if kind.startswith("Cosmetics"):
         return "Cosmetics"
-    if kind.startswith("The Scout Reviews: Stampede"):
+    if kind.startswith(("The Scout Reviews: Stampede", "The Drifter Reviews")):
         return "StampedeReview"
+    if kind.startswith("Cluck & Bessie Review S"):
+        return "StampedeReview"
+    if kind.startswith("Cluck & Bessie Review"):
+        return "Review"
     if kind.startswith("The Scout Reviews"):
         return "Review"
     if kind.startswith("Stampede") or any(w in kind for w in STAMPEDE_WORLDS):

@@ -302,6 +302,51 @@ CARDS = [  # (art, name, species, colour, (power, speed, agility, smarts), signa
     ("BillyThumbsUp.png", "BILLY", "GOAT", (105, 140, 55), (9, 6, 8, 3), "MUD",
      "Slings it, throws it, leaves it for the next robot.", "\"Head first. Questions later.\""),
 ]
+# Robot trading cards (2026-12-02, user: "both sides of the field" for merch). Same design and rules as the animal
+# cards (stats are flavour, each robot's four add up to 26). Series 1 = the five Arcade robots plus three from
+# Stampede's first two lands, using each game's own sprite and name. The Overlord is kept back (never shown).
+ST_ROBOTS = Path.home() / "Desktop/FarmFury_Stampede/Assets/_Project/Sprites/Robots"
+ROBOT_CARDS = [  # same tuple shape as CARDS; art is a full path
+    (ROBOTS / "HarvestorRobot_front.png", "HARVESTER", "ROBOT", (190, 40, 45), (8, 6, 4, 8), "THE CHASE",
+     "Comes straight for you. Always. Never stops.", "\"Crops. Mine. Now.\""),
+    (ROBOTS / "ScoutRobot_front.png", "SCOUT", "ROBOT", (225, 80, 150), (4, 7, 7, 8), "THE AMBUSH",
+     "Aims for where you're going, not where you are.", "\"I already know where you're going.\""),
+    (ROBOTS / "PatrolRobot_Front.png", "PATROL", "ROBOT", (35, 170, 175), (7, 5, 5, 9), "THE PINCER",
+     "Teams up with the Harvester to cut you off.", "\"Teamwork makes the robot work.\""),
+    (ROBOTS / "DriftRobot_front.png", "DRIFTER", "ROBOT", (235, 125, 25), (6, 8, 8, 4), "THE DRIFT",
+     "Brave from far away. Up close? It wanders off.", "\"I'm coming for you... actually, never mind.\""),
+    (ROBOTS / "Drone.png", "DRONE", "ROBOT", (110, 120, 145), (3, 4, 9, 10), "THE FLY-OVER",
+     "Flies straight over the walls. Slowly.", "\"Walls? What walls?\""),
+    (ST_ROBOTS / "Robot_right.png", "COMMANDER", "BOSS", (80, 85, 95), (10, 4, 4, 8), "THE COMMAND",
+     "Boss of the Meadow Ruins. Three bonks, and it wobbles after each one.", "\"This territory is MINE.\""),
+    (ST_ROBOTS / "Iceharvestor_right.png", "ICE HARVESTER", "ROBOT", (60, 145, 210), (8, 5, 7, 6), "THE ICE PLOUGH",
+     "Ploughs through the snow with a frosty blade.", "\"Brrr-illiant.\""),
+    (ST_ROBOTS / "GlacierHarvestor_Right.png", "GLACIER HARVESTER", "BOSS", (120, 185, 225), (10, 3, 5, 8),
+     "THE FROST STOMP", "Boss of the Frozen Tundra. Stomps the ground and shakes the ice.", "\"Ice to meet you.\""),
+]
+# Robot cards Series 2 (2026-12-02): the bosses of Stampede's later lands, plus two of their regular robots, with each
+# game's own sprite and in-game name. Moves are worded from the art and the world (the boss fights themselves share one
+# set of attacks). The Overlord is still held back.
+ST_UI = Path.home() / "Desktop/FarmFury_Stampede/Assets/_Project/Sprites/UI"
+ROBOT_CARDS_S2 = [
+    (ST_UI / "WatermillVillage/MileStoneMauler.png", "MILLSTONE MAULER", "BOSS", (150, 85, 45), (10, 3, 4, 9),
+     "THE MILL WHEEL", "Boss of Watermill Village. Steam, moss and a very big millstone.", "\"Grind time!\""),
+    (ST_UI / "SkyIsland/StormBaron_Right.png", "STORM BARON", "BOSS", (85, 125, 185), (6, 7, 8, 5),
+     "THE THUNDERCLOUD", "Boss of the Sky Islands. A patched-up airship full of lightning.",
+     "\"Forecast: STORMY.\""),
+    (ST_UI / "SunkenCity/DeepDredger.png", "DEEP DREDGER", "BOSS", (35, 120, 130), (8, 4, 6, 8),
+     "THE SEA MINE", "Boss of the Sunken City. Half crab, half submarine.", "\"Snip snip!\""),
+    (ST_UI / "SunkenCity/JellyFish.png", "JELLYFISH", "ROBOT", (115, 70, 190), (3, 5, 9, 9),
+     "THE GLOW", "Floats through the Sunken City, wobbly and glowing.", "\"Bloop.\""),
+    (ST_UI / "DustbowlCanyon/DrillRig_Right.png", "DRILL RIG", "BOSS", (195, 105, 40), (10, 4, 3, 9),
+     "THE DESERT ROCK", "Boss of Dustbowl Canyon. Drills, digs and throws rocks.", "\"Can you dig it?\""),
+    (ST_UI / "HarvestFairground/Ringmaster_Right.png", "RINGMASTER BOT", "BOSS", (195, 40, 50), (6, 6, 6, 8),
+     "THE CIRCUS BALL", "Boss of the Harvest Fairground. Roll up, roll up!", "\"Ladies and gentle-cows!\""),
+    (ST_UI / "HarvestFairground/Scout_right.png", "JUGGLER", "ROBOT", (205, 145, 35), (4, 7, 10, 5),
+     "THE JUGGLE", "Rides a unicycle and never drops a ball.", "\"Look, no hands! ...Wait.\""),
+    (ST_UI / "CropFactory/HarvesterPrime_Right.png", "HARVESTER PRIME", "BOSS", (45, 110, 85), (10, 5, 3, 8),
+     "THE HOT COG", "Boss of the Crop Factory. The crown says it all.", "\"All crops belong to PRIME.\""),
+]
 CW, CH = 1500, 2100
 
 
@@ -347,7 +392,9 @@ def solid(img):
     return Image.alpha_composite(under, img)
 
 
-def trading_card(n, art, name, species, color, stats, power, what, quote):
+def trading_card(n, art, name, species, color, stats, power, what, quote, total=None, label="SIGNATURE POWER",
+                 series=1):
+    total = total or len(CARDS)
     card = Image.new("RGBA", (CW, CH), (0, 0, 0, 0))
     d = ImageDraw.Draw(card)
     # Outer frame: rounded card in the animal's colour with a gold edge.
@@ -356,9 +403,11 @@ def trading_card(n, art, name, species, color, stats, power, what, quote):
     d.rounded_rectangle((70, 70, CW - 71, CH - 71), 50, fill=_shade(color, 0.55))
     # Name bar.
     d.rounded_rectangle((110, 110, CW - 111, 300), 40, fill=(255, 250, 235), outline=DARK, width=8)
-    d.text((160, 120), name, font=font(150), fill=DARK)
     sp = font(64, body=True)
-    d.text((CW - 160 - d.textlength(species, font=sp), 175), species, font=sp, fill=_shade(color, 0.8))
+    sp_w = d.textlength(species, font=sp)
+    nf = fit_size(d, name, 150, CW - 360 - sp_w)
+    d.text((160, 205), name, font=nf, fill=DARK, anchor="lm")
+    d.text((CW - 160 - sp_w, 175), species, font=sp, fill=_shade(color, 0.8))
     # Art window: sunburst in the animal's colour behind the thumbs-up pose.
     win = (110, 330, CW - 111, 1240)
     burst = Image.new("RGBA", (win[2] - win[0], win[3] - win[1]), _shade(color, 1.25))
@@ -372,7 +421,7 @@ def trading_card(n, art, name, species, color, stats, power, what, quote):
     mask = Image.new("L", burst.size, 0)
     ImageDraw.Draw(mask).rounded_rectangle((0, 0, burst.width - 1, burst.height - 1), 40, fill=255)
     card.paste(burst, win[:2], mask)
-    img = solid(fit(load(CHARS / art), win[2] - win[0] - 60, win[3] - win[1] - 40))
+    img = solid(fit(load(art if isinstance(art, Path) else CHARS / art), win[2] - win[0] - 60, win[3] - win[1] - 40))
     card.alpha_composite(img, (int(win[0] + (win[2] - win[0] - img.width) / 2), int(win[3] - 20 - img.height)))
     d.rounded_rectangle(win, 40, outline=DARK, width=8)
     # Card number badge on the art.
@@ -381,8 +430,8 @@ def trading_card(n, art, name, species, color, stats, power, what, quote):
     # Signature power panel.
     panel = (110, 1262, CW - 111, 1578)
     d.rounded_rectangle(panel, 36, fill=(255, 250, 235), outline=DARK, width=8)
-    _ctext(d, CW / 2, 1280, "SIGNATURE POWER: " + power,
-           fit_size(d, "SIGNATURE POWER: " + power, 84, panel[2] - panel[0] - 80), _shade(color, 0.75))
+    _ctext(d, CW / 2, 1280, f"{label}: {power}",
+           fit_size(d, f"{label}: {power}", 84, panel[2] - panel[0] - 80), _shade(color, 0.75))
     yy = 1385
     for line in wrap(d, what, font(50, body=True), panel[2] - panel[0] - 90):
         _ctext(d, CW / 2, yy, line, font(50, body=True), DARK)
@@ -399,9 +448,9 @@ def trading_card(n, art, name, species, color, stats, power, what, quote):
         d.text((CW - 140, sy), str(value), font=font(70), fill=WHITE, anchor="ra", stroke_width=5, stroke_fill=DARK)
         sy += 84
     # Footer.
-    d.text((130, CH - 122), "FARM FURY GAMES  •  SERIES 1", font=font(52), fill=(250, 205, 70), stroke_width=4,
+    d.text((130, CH - 122), f"FARM FURY GAMES  •  SERIES {series}", font=font(52), fill=(250, 205, 70), stroke_width=4,
            stroke_fill=DARK)
-    d.text((CW - 130, CH - 122), f"{n} / {len(CARDS)}", font=font(52), fill=(250, 205, 70), anchor="ra",
+    d.text((CW - 130, CH - 122), f"{n} / {total}", font=font(52), fill=(250, 205, 70), anchor="ra",
            stroke_width=4, stroke_fill=DARK)
     return card
 
@@ -431,8 +480,47 @@ def trading_cards():
     return slides
 
 
-BUILDERS = {"trading_cards": trading_cards, "which_animal": which_animal, "parents": parents, "worlds": worlds, "robots": robots, "combos": combos}
-WORDING = [*(w for c in CHARACTERS for w in c[1:]), *(w for r in ROBOT_INFO for w in r[1:]),
+def robot_card(i, c, series=1):
+    deck = ROBOT_CARDS_S2 if series == 2 else ROBOT_CARDS
+    return trading_card(i, *c, total=len(deck), label="SIGNATURE MOVE", series=series)
+
+
+ROBOT_SETS = {   # series -> (deck, folder, cover headline, cover line, fan order, end line)
+    1: (ROBOT_CARDS, "robot_cards", "COLLECT ALL 8 ROBOTS!",
+        "The other side of the field. Farm Fury robot cards, Series 1.", (1, 5, 0, 3),
+        "ANIMALS OR ROBOTS: WHICH SIDE ARE YOU ON?"),
+    2: (ROBOT_CARDS_S2, "robot_cards_s2", "SERIES 2: THE BOSSES!",
+        "The big ones from Farm Fury: Stampede. Collect all 8.", (1, 5, 0, 7), "WHICH BOSS IS THE TOUGHEST?"),
+}
+
+
+def robot_cards(series=1):
+    deck, folder, headline, line, fan, end_line = ROBOT_SETS[series]
+    cards = [robot_card(i, c, series) for i, c in enumerate(deck, 1)]
+    masters = OUT / folder / "cards"
+    masters.mkdir(parents=True, exist_ok=True)
+    for i, (c, info) in enumerate(zip(cards, deck), 1):
+        c.save(masters / f"{i:02d}_{info[1].lower().replace(' ', '_')}.png")
+    cov = background()
+    d = ImageDraw.Draw(cov)
+    paste_center(cov, fit(load(ASSETS / "farmfury-games-logo.png"), 600, 300), 180)
+    y = text(d, 360, headline, 112, YELLOW)
+    text(d, y, line, 44, body=True)
+    for k, idx in enumerate(fan):
+        small = cards[idx].resize((350, 490), Image.LANCZOS).rotate((k - 1.5) * -9, expand=True,
+                                                                     resample=Image.BICUBIC)
+        cov.alpha_composite(small, (int(W / 2 - small.width / 2 + (k - 1.5) * 200), 660 + int(abs(k - 1.5) * 30)))
+    slides = [cov]
+    for c in cards:
+        s = background()
+        paste_center(s, c.resize((858, 1201), Image.LANCZOS), H / 2 - 20)
+        slides.append(s)
+    slides.append(end_slide(end_line))
+    return slides
+
+
+BUILDERS = {"trading_cards": trading_cards, "robot_cards": robot_cards, "robot_cards_s2": lambda: robot_cards(2), "which_animal": which_animal, "parents": parents, "worlds": worlds, "robots": robots, "combos": combos}
+WORDING = [*(w for c in ROBOT_CARDS + ROBOT_CARDS_S2 for w in c[1:3] + c[5:]), *(w for c in CHARACTERS for w in c[1:]), *(w for r in ROBOT_INFO for w in r[1:]),
            *(w for c in COMBOS for w in c[1:])]
 
 

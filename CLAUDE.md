@@ -6999,3 +6999,36 @@ reach findings: memory `project_reach_diagnosis_2026_11_25`.
 - **Re-rendered with `--fast-start`:** Orchard 09/10 and Cluck's Big Day; old versions in each folder's
   `old_template/`. TikTok still holds the old versions for 5-6 Dec (replace only in the TikTok app).
 - **Creator outreach:** shortlist and message draft in `channel-kit/creator_outreach.md`; nothing sent.
+
+## Cluck & Bessie Review, Drifter Reviews, robot cards (2026-12-02)
+
+**Short-form format for all new videos (user rule, after the 17 Nov / 25 Nov analytics):** no logo opener, no
+fade-in, title/hook on frame 1, no "Combo" jingle when a banner/stamp pops up, three-game end card. In
+`make_episode.py` set `"opener": False, "fade_in": 0, "banner_jingle": False` on the episode dict (new keys; defaults
+keep older episodes unchanged). This supersedes the 2026-11-22 "opener kept on the reviews".
+
+- **Cluck & Bessie Review** (`--episode cbA1..cbA3, cbS1..cbS3` -> `Episodes/cluck_bessie_reviews/cb_review_*.mp4`,
+  23-31 s): the heroes review their own games in story order (Arcade, then Stampede; Cannonfire C1-C3 after a
+  gameplay recording). Script `Video/FarmFury_Saga/Cluck_Bessie_Reviews_Script.md`, voices `cluck_cb*`/`bessie_cb*`
+  (eleven_v4, sessions in `cb_eleven_sessions.txt`), cards from `make_review_cards.py --cb` (`FarmFury_Saga/cb_cards`).
+  Hosts are the Ep 3 studio clips, gameplay windows reused from the Scout Reviews; no new Kling.
+- **The Drifter Reviews: Stampede** (`--episode drv1..drv5` -> `Episodes/scout_reviews/drifter_review_stampede_0N.mp4`,
+  34-44 s) replace the Scout's Stampede season (the Scout keeps Arcade). New ElevenLabs voice "Drifter Robot"
+  (`Rpj4s6nQSuuyLjhxWey8`); lines `robot_drifter_drv*` through `robot_fx.py` `DRIFTER_REVIEW_FX`; 3 Kling desk stills
+  in `Robot_Reviews/drifter_desk/` (3 credits, `jobs.txt`); cards `make_review_cards.py --drifter`. Script
+  `Robot_Reviews/Drifter_Reviews_Stampede_Script.md`.
+- **Robot trading cards** (`make_carousels.py robot_cards` / `robot_cards_s2`, reels `make_card_reel.py robots` /
+  `robots2`): Series 1 = Arcade's Harvester/Scout/Patrol/Drifter/Drone + Stampede's Commander/Ice Harvester/Glacier
+  Harvester; Series 2 = the later Stampede bosses (Millstone Mauler, Storm Baron, Deep Dredger, Drill Rig, Ringmaster
+  Bot, Harvester Prime) + Jellyfish and Juggler. Same design/rules as the animal cards (stats sum 26), in-game sprites
+  and names; the Overlord is held back. Print masters in `Carousels/robot_cards*/cards/`. The animal Trading Cards
+  reel (`make_card_reel.py`, Theme.mp3) was made the same day.
+- **Schedule (`plan_launch.py`):** `ST_REVIEWS` now point at the Drifter videos (same days); `CB_REVIEW_DAYS` puts
+  the six C&B reviews on 19/21/24/28/30 Dec and 2 Jan; robot cards carousels 21 and 25 Dec. `plan_meta.group()` maps
+  Drifter and C&B kinds to the review caption groups.
+- **Loaded so far:** YouTube Drifter 1-3 (10/14/18 Dec 16:30; Scout Stampede 1-3 set Private); TikTok Drifter 1
+  (10 Dec; the brand-locked Scout 1 must be deleted in the app); Facebook + Instagram: Drifter 1-5, C&B A1-S2, both
+  robot reels (Scout Stampede 1-2 moved to drafts). C&B S3 (3 Jan) waits: Meta schedules at most 29 days ahead.
+- **Meta automation notes:** upload copies must be under 10 MB (720p copies in `Episodes/meta_upload/`); the
+  composer's date field accepts typed `dd/mm/yyyy`; Facebook post edits open a new page and Facebook wipes
+  localStorage, so pass data between pages via `window.name`; Instagram reel edits are an in-page dialog.

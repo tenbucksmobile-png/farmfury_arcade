@@ -195,10 +195,64 @@ def main_stampede():
     print(ST_OUT)
 
 
+# --- Cluck & Bessie Review (2026-12-02). `python make_review_cards.py --cb` -------------------------------------------
+CB_OUT = Path(r"C:\Users\Personel\Desktop\FarmFury_Technical\FarmFury_Artwork\Video\FarmFury_Saga\cb_cards")
+ORANGE = (240, 120, 20)
+
+
+def cb_title(game, label):
+    """Compact strip under the hook text: series name, game, episode label, honesty line."""
+    img = Image.new("RGBA", (980, 330), (0, 0, 0, 0))
+    d = ImageDraw.Draw(img)
+    d.rounded_rectangle((20, 20, 960, 250), radius=32, fill=INK + (225,), outline=ORANGE, width=9)
+    centered(d, "CLUCK & BESSIE REVIEW", font(92), 38, CREAM, 0, width=980)
+    centered(d, f"{game}  -  {label}", font(62), 150, GOLD, 0, width=980)
+    centered(d, "A FARM FURY TEAM PRODUCTION", font(38), 272, CREAM, 6, width=980)
+    return img
+
+
+def main_cb():
+    CB_OUT.mkdir(parents=True, exist_ok=True)
+    for key, game, label in (("A1", "FARM FURY: ARCADE", "PART 1"), ("A2", "FARM FURY: ARCADE", "PART 2"),
+                             ("A3", "FARM FURY: ARCADE", "FOR GROWN-UPS"), ("S1", "FARM FURY: STAMPEDE", "PART 1"),
+                             ("S2", "FARM FURY: STAMPEDE", "PART 2"), ("S3", "FARM FURY: STAMPEDE", "FOR GROWN-UPS")):
+        cb_title(game, label).save(CB_OUT / f"title_cb{key}.png")
+    stamp("11 / 10", "BY CLUCK", ORANGE, angle=-8).save(CB_OUT / "stamp_11.png")
+    stamp("12 / 10", "BY CLUCK", ORANGE, angle=-8).save(CB_OUT / "stamp_12.png")
+    stamp("5 STARS", "BY BESSIE", (34, 139, 34), angle=6).save(CB_OUT / "stamp_5stars.png")
+    print(CB_OUT)
+
+
+# --- The Drifter Reviews: Stampede (2026-12-02). `python make_review_cards.py --drifter` -------------------------------
+def drv_title(n):
+    img = Image.new("RGBA", (980, 470), (0, 0, 0, 0))
+    d = ImageDraw.Draw(img)
+    d.rounded_rectangle((20, 20, 960, 380), radius=36, fill=INK + (235,), outline=ORANGE, width=10)
+    centered(d, "THE DRIFTER REVIEWS", font(112), 45, CREAM, 0, width=980)
+    centered(d, "FARM FURY: STAMPEDE", font(70), 175, GOLD, 0, width=980)
+    centered(d, "THE VERDICT" if n == 5 else f"REVIEW {n}", font(76), 262, ORANGE, 0, width=980)
+    centered(d, "A FARM FURY TEAM PRODUCTION", font(42), 402, CREAM, 6, width=980)
+    return img
+
+
+def main_drifter():
+    ST_OUT.mkdir(parents=True, exist_ok=True)
+    for n in range(1, 6):
+        drv_title(n).save(ST_OUT / f"title_drv{n}.png")
+    stamp("1? 2? MAYBE", "BOLTS. PROBABLY.", RED).save(ST_OUT / "stamp_maybe.png")
+    print(ST_OUT)
+
+
 def main():
     import sys
     if "--stampede" in sys.argv:
         main_stampede()
+        return
+    if "--cb" in sys.argv:
+        main_cb()
+        return
+    if "--drifter" in sys.argv:
+        main_drifter()
         return
     OUT.mkdir(parents=True, exist_ok=True)
     for n in range(1, 6):

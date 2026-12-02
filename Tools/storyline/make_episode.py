@@ -876,6 +876,217 @@ EPISODES.update({
     ]),
 })
 
+# The Drifter Reviews: Stampede (2026-12-02), replacing the Scout's Stampede season (the Scout keeps Arcade).
+# Script: Video/FarmFury_Stampede/Robot_Reviews/Drifter_Reviews_Stampede_Script.md. Drifter = ElevenLabs "Drifter Robot"
+# (Rpj4s6nQSuuyLjhxWey8) through robot_fx.py DRIFTER_REVIEW_FX; Cluck/Bessie takes reused from srv. Desk stills: 3 Kling
+# images (drifter_desk/jobs.txt). Gameplay windows, cards and clips as in srv1-5.
+ST_MUSIC = Path(r"C:\Users\Personel\Desktop\FarmFury_Stampede\Assets\_Project\Audio\Music\MeadowRuins.mp3")   # also the C&B Review
+DRV_DESK = VIDEO_DIR / "FarmFury_Stampede" / "Robot_Reviews" / "drifter_desk"
+DRIFTER_CLIP = VIDEO_DIR / "Ep06_Clips" / "ep06_4.4_drifter.mp4"
+
+
+def _dr(n, text, at=0.2):
+    return (f"robot_drifter_drv{n}", text, at)
+
+
+def _drv_title(n):
+    return (ST_CARDS / f"title_drv{n}.png", 0.0, 3.4, 340, 900)   # on screen from frame 1 (no opener)
+
+
+def _drv(n, shots):
+    return {"name": f"drifter_review_stampede_{n:02d}", "cannonfire": True, "end_line": False, "clip_dir": RV_DIR,
+            "banner_jingle": False, "opener": False, "fade_in": 0,   # 2026-12-02 short-form format: no opener
+            "music": ST_MUSIC, "music_through": True, "hook": ["THE DRIFTER", "REVIEWS"], "shots": shots}
+
+
+def _drv_desk(img, n, line, text, use, push=0.08):
+    return {"image": str(DRV_DESK / img), "use": use, "push": push, "banner": _drv_title(n), "lines": [_dr(line, text)]}
+
+
+EPISODES.update({
+    "drv1": _drv(1, [
+        _drv_desk("drv_nervous.png", 1, "1.1", "I'm reviewing Farm Fury: Stampede. From over here. This is close enough.", 6.6),
+        _sgp(MR, 106.5, 4.4, lines=[_dr("1.2", "They run. They jump. They bounce on our heads. I'm coming over there to stop th— ...no. No, I'm fine here.", 0.2)]),
+        _sgp(FT, 236.9, 5.0),
+        _sgp(FT, 228.4, 5.6, lines=[_scl("1.4", "And you can swap animals any time you like! Mid-level! Whoosh!", 0.2)]),
+        _sgp(FT, 281.4, 6.6, lines=[_dr("1.5", "Three lives. Checkpoints. Three stars. Too fair.", 0.2)]),
+        {"path": DRIFTER_CLIP, "use": 5.0, "hold": 2.8, "banner": _st_stamp("stamp_maybe", 2.4, 5.2),
+         "sfx": [("Bessie-ability.mp3", 2.4, 0.6)], "lines": [
+            _dr("1.6", "Rating: two bolts. No. One. Maybe. I'll... come back to it.", 0.2)]},
+        {"path": BESSIE_DAY, "skip": 0.4, "use": 4.4, "lines": [
+            _sbe("1.7", "Free on the App Store and Google Play. Come help us out.")]},
+    ]),
+    "drv2": _drv(2, [
+        _drv_desk("drv_brave.png", 2, "2.1", "Review two. Their powers. I studied them. From a very safe distance.", 7.2),
+        _sgp(FT, 236.9, 2.0, "EGG LAUNCH", [_dr("2.2", "Eggs. In an arc. The cow breaks the floor. The sheep stands on a cloud. I left.", 0.2)]),
+        _sgp(FT, 316.6, 2.2, "GROUND POUND"),
+        _sgp(FT, 444.8, 2.6, "CLOUD STEP"),
+        {"path": E11 / "ep11_11.1_cluck.mp4", "skip": 1.2, "use": 3.4, "sfx": [("Robot_damage.mp3", 0.6, 0.6)],
+         "lines": [_scl("2.3", "Bonk! Right on the noggin!", 0.3)]},
+        _sgp(FT, 424.6, 1.8, "ROLL DASH", [_dr("2.4", "The pig, the duck, the horse, the turkey, the goat... too many. I'm going back.", 0.2)]),
+        _sgp(FT, 138.0, 1.8, "WATER SPOUT"),
+        _sgp(FT, 489.2, 1.8, "HORSESHOE THROW"),
+        _sgp(FT, 572.6, 1.8, "FEATHER BLOW"),
+        _sgp(FT, 676.4, 1.8, "MUD SLING"),
+        _sgp(MR, 64.5, 5.0, "SECRET ROOM", [_sbe("2.7", "Every level hides a secret only one of us can reach.", 0.2)]),
+        {"path": E11 / "ep11_11.4_woolly.mp4", "use": 5.0, "hold": 2.6, "banner": _st_stamp("stamp_1half", 3.0, 4.4),
+         "sfx": [("Bessie-ability.mp3", 3.0, 0.6)], "lines": [
+            _dr("2.9", "Rating: one bolt. One and a half. The cloud was... fine. Whatever.", 0.2)]},
+    ]),
+    "drv3": _drv(3, [
+        _drv_desk("drv_brave.png", 3, "3.1", "Six lands. We took them. They want them back. Tell them to... not.", 6.4),
+        _sgp(MR, 344.0, 3.4, "MEADOW RUINS", [_dr("3.2", "Meadow Ruins. Frozen Tundra. Everything slides. Including chickens.", 0.2)]),
+        _sgp(FT, 290.0, 6.8, "FROZEN TUNDRA", [_scl("3.4", "Wheeeee!", 4.0)]),
+        {"image": str(ST_CARDS / "card_lands.png"), "use": 7.4, "push": 0.06, "lines": [
+            _dr("3.5", "Watermill Village. Sky Islands. Sunken City. And our Mothership. Do NOT come to the Mothership.")]},
+        _sgp(FT, 286.9, 4.4, lines=[_sbe("3.6", "Eleven levels in every land. And a boss at the end.", 0.2)]),
+        {"path": DRIFTER_CLIP, "use": 5.0, "hold": 1.2, "banner": _st_stamp("stamp_1bolt", 1.8, 4.2),
+         "sfx": [("Bessie-ability.mp3", 1.8, 0.6)], "lines": [
+            _dr("3.7", "Rating: one bolt. I'd give more, but I'd have to go look again.", 0.2)]},
+    ]),
+    "drv4": _drv(4, [
+        _drv_desk("drv_brave.png", 4, "4.1", "Our bosses. Big. Brave. Braver than me. Low bar.", 6.4),
+        _sgp(FT, 197.0, 6.6, "BOSS FIGHT", [_dr("4.2", "Three hits each. After every hit... it wobbles. Don't tell anyone I told you.", 0.2)]),
+        _sgp(FT, 207.6, 6.2, lines=[_sbe("4.3", "Hit it. Let it wobble. Hit it again.", 0.2),
+                                    _scl("4.4", "Three bonks and it sits right down!", 3.4)]),
+        {"image": str(ST_CARDS / "card_bosses.png"), "use": 7.0, "push": 0.05, "lines": [
+            _dr("4.5", "And at the very end... the Overlord. I've never been that close. On purpose.")]},
+        {"path": DRIFTER_CLIP, "use": 5.0, "hold": 0.4, "banner": _st_stamp("stamp_1bolt", 1.6, 3.6),
+         "sfx": [("Bessie-ability.mp3", 1.6, 0.6)], "lines": [
+            _dr("4.6", "Rating: one bolt. Bosses deserve a fourth hit.", 0.2)]},
+    ]),
+    "drv5": _drv(5, [
+        _drv_desk("drv_anchor.png", 5, "5.1", "Final review. For the grown-ups. Robots cannot lie. ...Annoying.", 7.0, 0.06),
+        _sgp(FT, 352.0, 4.6, banner=(ST_CARDS / "facts.png", 0.3, 8.2, 900, 920), lines=[
+            _dr("5.2", "Free to download. Six whole lands free to play. Three bonus lands and dress-up extras cost money. Nobody needs them to finish.", 0.2)]),
+        {"path": VIDEO_DIR / "Cosmetics_Clips/c2_cluck_crown.mp4", "use": 4.8, "lines": []},
+        _sgp(MR, 296.5, 4.4, lines=[_dr("5.4", "A short ad every few levels, and optional ones to get back up or double coins. Remove Ads is a one-time purchase.", 0.2)]),
+        _sgp(FT, 214.6, 4.4),
+        {"path": E10 / "ep10_10.7_stampede.mp4", "skip": 0.4, "use": 4.6, "hold": 0.4, "lines": [
+            _sbe("5.5", "No sign-up. No chat. Just farm animals and a lot of jumping.")]},
+        {"image": str(DRV_DESK / "drv_nervous.png"), "use": 5.6, "push": 0.12, "banner": _st_stamp("stamp_maybe", 2.2, 2.6),
+         "lines": [_dr("5.6", "My final rating is... one bo— no, two— hang on—", 0.2)]},
+        {"path": E11 / "ep11_11.9_apple.mp4", "skip": 2.4, "use": 2.6, "hold": 0.6,
+         "banner": _st_stamp("stamp_5stars", 0.3, 2.8), "sfx": [("Bessie-ability.mp3", 0.3, 0.9)],
+         "lines": [_scl("5.7", "FIVE STARS!", 0.2)]},
+        {"path": BESSIE_DAY, "skip": 0.4, "use": 4.4, "lines": [
+            _sbe("5.8", "Free on the App Store and Google Play. Come help us out.")]},
+    ]),
+})
+
+# Cluck & Bessie Review (2026-12-02): the heroes review their own games, Arcade then Stampede (Cannonfire after a
+# recording). Script: Video/FarmFury_Saga/Cluck_Bessie_Reviews_Script.md; voices cluck_cb*/bessie_cb* (eleven_v4,
+# flow aXsXmybdqZutl1419BNg). Built for the 17 Nov analytics: ~25 s, no opener, no fade-in, hook text on frame 1.
+# Hosts = Ep 3 "Barnyard Breakdown" clips; gameplay windows reused from the Scout Reviews. No new Kling.
+CB_CARDS = VIDEO_DIR / "FarmFury_Saga" / "cb_cards"
+E03 = VIDEO_DIR / "Ep03_Clips"
+
+
+def _ccl(n, text, at=0.2):
+    return (f"cluck_cb{n}", text, at)
+
+
+def _cbe(n, text, at=0.2):
+    return (f"bessie_cb{n}", text, at)
+
+
+def _cb_title(key):
+    return (CB_CARDS / f"title_cb{key}.png", 0.0, 2.8, 760, 700)
+
+
+def _cb_stamp(name, at, secs):
+    return (CB_CARDS / f"{name}.png", at, secs, 1170, 700)
+
+
+def _cb(key, hook, music, shots):
+    return {"name": f"cb_review_{key}", "cannonfire": True, "end_line": False, "opener": False, "fade_in": 0,
+            "banner_jingle": False,
+            "clip_dir": E03, "music": music, "music_through": True, "hook": hook, "shots": shots}
+
+
+EPISODES.update({
+    "cbA1": _cb("A1", ["WE'RE IN THIS GAME.", "WE'RE REVIEWING IT."], THEME, [
+        {"file": "ep03_3.1_studio.mp4", "skip": 0.6, "use": 4.9, "hook": True, "hook_seconds": 4.6,
+         "banner": _cb_title("A1"), "lines": [_ccl("A1.1", "Hi! We're Cluck and Bessie, and we're reviewing our own game!", 0.1)]},
+        _gp(S2, 157.5, 5.8, lines=[_cbe("A1.2", "Robots took our crops. So we went into the maze to get every one back.", 0.1)]),
+        _gp(S2, 113.0, 4.0, "DODGE!", [_ccl("A1.3", "Dodge the robots! Grab the crops! Clear the maze!", 0.1)]),
+        {"path": VIDEO_DIR / "Ep06_Clips/ep06_4.6_lineup.mp4", "skip": 1.5, "use": 4.4, "hold": 0.2,
+         "sfx": [("RarePellet_pickup.mp3", 0.3, 0.7)], "lines": [
+            _cbe("A1.4", "Grab a power crop... and the robots run from YOU.", 0.3)]},
+        {"file": "ep03_3.3_cluck.mp4", "skip": 0.6, "use": 2.6, "banner": _cb_stamp("stamp_11", 0.5, 2.0),
+         "sfx": [("Bessie-ability.mp3", 0.5, 0.6)], "lines": [_ccl("A1.5", "Eleven out of ten!", 0.2)]},
+        {"file": "ep03_3.4_bessie.mp4", "skip": 0.6, "use": 5.2, "banner": _cb_stamp("stamp_5stars", 1.6, 3.4),
+         "sfx": [("Bessie-ability.mp3", 1.6, 0.8)], "lines": [
+            _cbe("A1.6", "That's not a number. Free on the App Store and Google Play.", 0.1)]},
+    ]),
+    "cbA2": _cb("A2", ["WHICH ONE", "ARE YOU?"], THEME, [
+        {"path": VIDEO_DIR / "Ep04_Clips/ep04_4.1_meeting.mp4", "skip": 0.6, "use": 4.2, "hook": True, "hook_seconds": 4.0,
+         "banner": _cb_title("A2"), "lines": [_ccl("A2.1", "Eight of us. Eight powers. Swap any time!", 0.1)]},
+        _gp(S1, 205.0, 3.9, "CLUCK", [_ccl("A2.2", "My egg? The robots walk right into it.", 0.1)]),
+        _gp(S2, 266.5, 5.2, "BESSIE", [_cbe("A2.3", "One stomp. Every robot nearby... powered down.", 0.1)]),
+        _gp(OR, 238.0, 1.8, "PERCY", [_ccl("A2.4", "Percy rolls, Woolly clones, Ducky skips, Horace throws horseshoes, Gerald fires feathers, Billy flings mud!", 0.1)]),
+        _gp(S2, 211.5, 1.6, "WOOLLY"),
+        _gp(S2, 352.0, 1.6, "DUCKY"),
+        _gp(VP, 278.6, 1.8, "HORACE"),
+        _gp(OR, 527.0, 1.6, "GERALD"),
+        _gp(OR, 644.5, 1.8, "BILLY"),
+        {"gameplay": (63.7, 4.2), "src": VP, "banner": ("Combo_EarthquakeRoll.png", 0.6, 3.4), "lines": [
+            _cbe("A2.5", "Swap in the right order and you get a combo.", 0.4)]},
+        {"file": "ep03_3.6_signoff.mp4", "use": 2.8, "hook": ["TELL US", "IN THE COMMENTS"], "hook_seconds": 2.6,
+         "lines": [_ccl("A2.6", "Which one are you? Tell us!", 0.2)]},
+    ]),
+    "cbA3": _cb("A3", ["PARENTS:", "THE HONEST FACTS"], THEME, [
+        {"file": "ep03_3.4_bessie.mp4", "skip": 0.6, "use": 2.8, "hook": True, "hook_seconds": 2.6,
+         "banner": _cb_title("A3"), "lines": [_cbe("A3.1", "Grown-ups, the honest bit.", 0.1)]},
+        {"image": VIDEO_DIR / "Ep07_Clips/stills/7.4_map.png", "use": 7.0, "push": 0.06, "hook": ["100 FREE MAZES"],
+         "hook_at": 0.1, "caption_y": 1690, "lines": [
+            _cbe("A3.2", "Farm Fury: Arcade is free. Four worlds, a hundred mazes, all free to play.", 0.1)]},
+        {"path": VIDEO_DIR / "Cosmetics_Clips/c2_cluck_crown.mp4", "use": 2.8, "lines": [
+            _cbe("A3.3", "Extra worlds, hats and machines cost money. Nobody needs them.", 0.1)]},
+        {"path": VIDEO_DIR / "Cosmetics_Clips/m1_cluck_tractor.mp4", "use": 2.7, "lines": []},
+        {"gameplay": (445.8, 5.3), "src": S2, "banner": (RV_CARDS / "facts.png", 0.2, 5.0, 900, 920), "lines": [
+            _cbe("A3.4", "There are ads between some levels, and one purchase switches those off.", 0.1)]},
+        _gp(OR, 482.0, 4.2, lines=[_ccl("A3.5", "No sign-up! No chat! Just mazes!", 0.2)]),
+        {"file": "ep03_3.6_signoff.mp4", "use": 3.4, "lines": [_cbe("A3.6", "Free on the App Store and Google Play.", 0.2)]},
+    ]),
+    "cbS1": _cb("S1", ["THE ROBOTS RAN.", "WE CHASED THEM."], ST_MUSIC, [
+        {"path": E10 / "ep10_10.4_run.mp4", "skip": 0.6, "use": 4.2, "hook": True, "hook_seconds": 4.0,
+         "banner": _cb_title("S1"), "lines": [_cbe("S1.1", "The robots ran home. So we went after them.", 0.1)]},
+        _sgp(MR, 106.5, 4.8, lines=[_ccl("S1.2", "Now we run! And jump! And bounce right on their heads!", 0.1)]),
+        _sgp(FT, 228.4, 4.2, "SWAP ANY TIME", [_cbe("S1.3", "Swap animals any time. Even in the middle of a jump.", 0.1)]),
+        _sgp(FT, 281.4, 3.2, lines=[_ccl("S1.4", "Three lives, checkpoints, three stars!", 0.1)]),
+        {"file": "ep03_3.3_cluck.mp4", "skip": 0.6, "use": 2.6, "banner": _cb_stamp("stamp_12", 0.5, 2.0),
+         "sfx": [("Bessie-ability.mp3", 0.5, 0.6)], "lines": [_ccl("S1.5", "Twelve out of ten!", 0.2)]},
+        {"path": BESSIE_DAY, "skip": 0.2, "use": 5.0, "banner": _cb_stamp("stamp_5stars", 1.6, 3.2),
+         "sfx": [("Bessie-ability.mp3", 1.6, 0.8)], "lines": [
+            _cbe("S1.6", "Still not a number. Free on the App Store and Google Play.", 0.1)]},
+    ]),
+    "cbS2": _cb("S2", ["EVERY LEVEL", "HIDES A SECRET"], ST_MUSIC, [
+        {"gameplay": (64.5, 4.1), "src": MR, "stampede": True, "hook": True, "hook_seconds": 3.9,
+         "banner": _cb_title("S2"), "lines": [_ccl("S2.1", "Every level hides a secret only one of us can reach!", 0.1)]},
+        _sgp(FT, 316.6, 4.0, "GROUND POUND", [_cbe("S2.2", "I pound the floor. Then there's no floor.", 0.1)]),
+        {"path": E11 / "ep11_11.9_apple.mp4", "skip": 0.4, "use": 4.6, "hook": ["CRYSTAL APPLE"], "hook_at": 0.1,
+         "hook_seconds": 4.2, "sfx": [("RarePellet_pickup.mp3", 0.6, 0.7)], "lines": [
+            _ccl("S2.3", "Find a crystal apple and a new friend joins the stampede!", 0.1)]},
+        _sgp(FT, 197.0, 5.5, "BOSS FIGHT", [_cbe("S2.4", "Every land ends with a boss. Three bonks. It wobbles in between.", 0.1)]),
+        _sgp(FT, 207.6, 3.4, lines=[_ccl("S2.5", "Bonk, bonk, BONK!", 0.3)]),
+    ]),
+    "cbS3": _cb("S3", ["PARENTS:", "THE HONEST FACTS"], ST_MUSIC, [
+        {"path": BESSIE_DAY, "skip": 0.2, "use": 3.6, "hook": True, "hook_seconds": 3.4,
+         "banner": _cb_title("S3"), "lines": [_cbe("S3.1", "Grown-ups, the honest bit, part two.", 0.1)]},
+        {"image": str(ST_CARDS / "card_lands.png"), "use": 6.8, "push": 0.05, "lines": [
+            _cbe("S3.2", "Farm Fury: Stampede is free. Six lands, eleven levels and a boss in each.", 0.1)]},
+        {"path": VIDEO_DIR / "Cosmetics_Clips/c2_cluck_crown.mp4", "use": 3.0, "lines": [
+            _cbe("S3.3", "Three bonus lands and dress-up extras cost money. You can finish without them.", 0.1)]},
+        {"path": VIDEO_DIR / "Cosmetics_Clips/m1_cluck_tractor.mp4", "use": 2.8, "lines": []},
+        _sgp(FT, 352.0, 5.2, banner=(ST_CARDS / "facts.png", 0.2, 4.9, 900, 920), lines=[
+            _cbe("S3.4", "A short ad every few levels. Remove Ads is a one-time purchase.", 0.1)]),
+        _sgp(FT, 214.6, 4.6, lines=[_ccl("S3.5", "No sign-up! No chat! Just running and jumping!", 0.2)]),
+        {"path": E10 / "ep10_10.7_stampede.mp4", "skip": 0.4, "use": 3.4, "lines": [
+            _cbe("S3.6", "Free on the App Store and Google Play.", 0.2)]},
+    ]),
+})
+
 GAMEPLAY_GAIN = 1.8
 FIT_CENTER_Y = 860        # "fit" shots: centre of the picture, between the hook text and the captions       # game sound sits in the ambience track (x AMBIENCE); louder than Kling's
 
@@ -1287,8 +1498,10 @@ def main():
         use_cannonfire_opener()
     shots = ep["shots"]
     final_path = VIDEO_DIR / "Episodes" / (ep["name"] + ("_play_only" if play_only else "") + ".mp4")
-    if ep["name"].startswith("scout_review"):   # both review seasons live in Episodes/scout_reviews
+    if ep["name"].startswith(("scout_review", "drifter_review")):   # robot review seasons: Episodes/scout_reviews
         final_path = VIDEO_DIR / "Episodes" / "scout_reviews" / final_path.name
+    elif ep["name"].startswith("cb_review"):   # Cluck & Bessie Review (2026-12-02)
+        final_path = VIDEO_DIR / "Episodes" / "cluck_bessie_reviews" / final_path.name
     elif not key.isdigit():   # singles live in Episodes/singles, named without the "single_" prefix
         final_path = WRAP_DIR / final_path.name.removeprefix("single_")
     out_path = final_path.parent / "no_opener" / final_path.name
@@ -1425,7 +1638,8 @@ def main():
                 a = starts[si] + at
                 vgraph.append(f"[{cur}][{bi}:v]overlay=0:0:enable='between(t,{a:.2f},{a + secs:.2f})'[bn{bi}]")
                 cur = f"bn{bi}"
-                shot.setdefault("sfx", []).append(("Combo.mp3", at, 0.8))
+                if ep.get("banner_jingle", True):   # off for the Cluck & Bessie Review (user, 2026-12-02)
+                    shot.setdefault("sfx", []).append(("Combo.mp3", at, 0.8))
 
         # Voices and captions at absolute times.
         voice_labels = []
@@ -1511,13 +1725,18 @@ def main():
         agraph.append("[amb][key2]sidechaincompress=threshold=0.02:ratio=8:attack=15:release=400[abed]")
         agraph.append("[mbed][abed][vox][sfx]amix=inputs=4:normalize=0:duration=first,"
                       f"loudnorm=I=-14:TP=-1.5:LRA=11,afade=t=out:st={total - FADE_OUT:.2f}:d={FADE_OUT}[a]")
-        vgraph.append(f"[{cur}]fade=t=in:d=0.4,fade=t=out:st={total - FADE_OUT:.2f}:d={FADE_OUT},format=yuv420p[v]")
+        fade_in = f"fade=t=in:d={ep.get('fade_in', 0.4)}," if ep.get("fade_in", 0.4) else ""   # 0 = start on a full frame
+        vgraph.append(f"[{cur}]{fade_in}fade=t=out:st={total - FADE_OUT:.2f}:d={FADE_OUT},format=yuv420p[v]")
 
         run([ffmpeg, "-v", "error", "-y", *inputs, "-filter_complex", ";".join(vgraph + agraph),
              "-map", "[v]", "-map", "[a]", "-t", f"{total:.2f}", *VIDEO_OUT, *AUDIO_OUT,
              "-movflags", "+faststart", str(out_path)])
-    add_opener(ffmpeg, out_path, final_path)
-    print(f"{final_path}  {total + OPENER_SECONDS:.1f}s")
+    if ep.get("opener", True):
+        add_opener(ffmpeg, out_path, final_path)
+        print(f"{final_path}  {total + OPENER_SECONDS:.1f}s")
+    else:   # fast-start shorts (2026-12-02 analytics): no opener, the hook is on frame 1
+        shutil.copy(out_path, final_path)
+        print(f"{final_path}  {total:.1f}s")
 
 
 if __name__ == "__main__":
