@@ -17,7 +17,7 @@ Delivery notes in *italics* say how to perform the line, not what to say.
 
 ## Cluck the Chicken (narrator)
 
-**Voice brief:** small, fast, bright, high-pitched female voice; energetic and a little dramatic, treats everything as the biggest moment of her life; quick bursts, breathless excitement, comic timing.
+**Voice brief:** small, fast, bright, high-pitched young female voice; brave and full of life, energetic and a little dramatic, treats everything as the biggest moment of her life; quick bursts, breathless excitement, comic timing.
 **Never:** shrill to the point of grating. Keep it warm.
 
 | Clip | Line | Delivery |
@@ -142,7 +142,7 @@ Ducky is **male** ("he"), decided 2026-10-15; the game text now matches.
 
 ## Horace the Horse
 
-**Voice brief:** charming, confident, showman male voice; rodeo-announcer swagger, a hint of country twang; loves an audience.
+**Voice brief:** warm, confident, well-spoken male voice with a hint of country twang; a noble, composed gentleman of a horse, with a flourish on "Ringer!". (Personality is noble, not a show-off — decided 2026-12-05.)
 
 | Clip | Line | Delivery |
 |---|---|---|
@@ -167,7 +167,7 @@ Ducky is **male** ("he"), decided 2026-10-15; the game text now matches.
 
 ## Billy the Goat
 
-**Voice brief:** stubborn, headstrong, gruff young male voice; blunt, loud, action-first; a little bleat in the laugh.
+**Voice brief:** young, energetic, gruff male voice; headstrong, blunt, loud, action-first; a little bleat in the laugh. (Billy is young and energetic; Gerald is the old grump — decided 2026-12-05. Keep the saved ElevenLabs voice "Billy the Goat".)
 
 | Clip | Line | Delivery |
 |---|---|---|

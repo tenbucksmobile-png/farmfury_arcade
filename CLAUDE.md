@@ -5596,7 +5596,7 @@ happened rather than which clip field to reach into):
 | `Horace_ability.mp3` | `PlayHoraceKickSfx` | `HorseshoeThrowAbility.Execute()`, whenever a horseshoe/hay bale is actually thrown — always fires now (kept its "Kick" name for serialized-field/clip stability, see that method's own doc comment) |
 | `Gerald_ability.mp3` | `PlayGeraldPuffSfx` | `PuffUpAbility.Execute()`, same double-activation guard as `PlayBillyChargeSfx` |
 
-All 8 characters now have a dedicated ability SFX cue.
+Woolly (Triple Clone) has no ability SFX cue; the other 7 characters each have one (checked 2026-12-05).
 
 When more art lands, wire it into the existing prefabs (`Prefabs/Characters/`, `Prefabs/Robots/`,
 `Prefabs/Blocks/`) via `ArtWiringBuilder` rather than creating new prefabs.

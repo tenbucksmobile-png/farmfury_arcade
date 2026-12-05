@@ -10,7 +10,7 @@ Purpose: tell how the robots invaded, how the farm fought back, and give every c
 
 **Kid-safe wording.** The game is marketed to families. In narration, captions and on-screen text, robots get **zapped, bonked, busted, powered down, sent packing** or **sent back to the factory**. Never use: *kill, eat, die, dead, death, destroy, shoot, shot, gun, blood, murder*. (Same list as `Tools/content-pipeline/make_shorts.py` → `AVOID_WORDS`.) Ducky's ability is called **Water Skip** in marketing, not "Skip Shot".
 
-**Names.** The chicken's official name is **Cluck**. Only Bessie calls her **"Clucky"**. It's a running joke between them, and it lets you use the nickname without renaming the character.
+**Names.** The farm is **Sunflower Hollow** (never "Old MacDonald's farm"); the team is only ever **the Farm Fury**; the animals are free-roaming, never caged. The chicken's official name is **Cluck**. Only Bessie calls her **"Clucky"**. It's a running joke between them, and it lets you use the nickname without renaming the character.
 
 **Story facts that must match the game** (from `FarmFury_Arcade_GDD.md`):
 - Every maze is a farm field **at night**, under warm moonlight.
@@ -70,7 +70,7 @@ The narrators first, then the crew. Each character gets a **personality**, a **c
 
 ### Cluck the Chicken — narrator, heart of the team
 - **Look:** round golden-orange chicken, big red comb, wide eyes, orange beak and feet.
-- **Personality:** a tiny chicken with a big attitude. She talks fast, always rushes in first, and treats every moment as the biggest moment of her life. Brave beyond her size, a little dramatic, completely loyal.
+- **Personality:** young, brave and full of life — the youngest of the team. A tiny chicken with a big heart: always first in, never backs down, treats every night as the adventure of her life. Bursting with energy, a little dramatic for fun, completely loyal. Never anxious or timid.
 - **Catchphrase:** *"Cluck. Chase. Collect. CHAOS!"* (the game's tagline is her battle cry)
 - **Moves:** quick scurrying steps, flapping wings when excited, puffing out her chest.
 - **Power (Egg Drop):** she's the one who never stops leaving surprises behind her. The pollen turns her eggs golden and robot-busting.
@@ -95,27 +95,27 @@ The narrators first, then the crew. Each character gets a **personality**, a **c
 - **Catchphrase:** *"Ewe can never have too many of me."*
 - **Power (Triple Clone):** the pollen grants her wish: two extra Woollys, who are just as nervous.
 
-### Ducky the Duck — the cool one
+### Ducky the Duck — the cool dude
 - **Look:** bright yellow duck, half-closed relaxed eyes, orange bill.
 - **Personality:** laid-back, unbothered, a surfer type. He's the only one who isn't panicking, mainly because he hasn't noticed yet.
 - **Catchphrase:** *"Just go with the flow, dude."*
 - **Power (Water Skip + Water Spout):** he has always been happiest in the pond. Now he can skip across water like a stone, and blast a golden water spout from his bill that sends robots spinning. *(Matches the game since 2026-10-15: next to water he skips across; anywhere else he fires the Water Spout, 3 tiles, bonking the first robot it hits.)*
 
-### Horace the Horse — the show-off
+### Horace the Horse — the noble one
 - **Look:** chestnut horse, white blaze, black mane, big expressive eyes.
-- **Personality:** a charming rodeo show-off who loves an audience. He's a horseshoe-toss champion and won't let anyone forget it. Underneath, a real team player.
+- **Personality:** a noble horse — dignified, gallant, honourable, the farm's quiet gentleman. Proud of his craft as the horseshoe-pitch champion the way a knight is proud, not a braggart. Steady under pressure and protective of the others.
 - **Catchphrase:** *"Ringer!"*
 - **Power (Horseshoe Throw):** years of practice at the horseshoe pitch. Now his throws glow gold and send robots spinning.
 
-### Gerald the Turkey — the grump
+### Gerald the Turkey — the old grump
 - **Look:** big dark-brown turkey, huge fanned tail, red face, permanently furious eyebrows.
 - **Personality:** permanently offended by everything: the robots, the noise, the moon, Cluck's enthusiasm. His temper is the farm's secret weapon.
 - **Catchphrase:** *"You want feathers? I'll GIVE you feathers!"*
 - **Power (Feather Burst):** he has always ruffled his feathers when annoyed. Now his temper comes out as a swirling golden burst of feathers that flies straight ahead and bonks the first robot in its path. He does NOT grow or puff up any more. *(Matches the game since 2026-10-19: the old Puff Up was removed; Feather Burst flies 3 tiles. Iron Stampede makes it fire in all four directions.)*
 
-### Billy the Goat — the stubborn one
+### Billy the Goat — the young one
 - **Look:** black-and-white goat, curved tan horns, grey goatee, determined frown. No bell.
-- **Personality:** stubborn and headstrong. He charges first and thinks never. He's head-butted every gate on the farm, and he's fiercely protective of the little ones.
+- **Personality:** a young, energetic billy goat. Headstrong and fearless, charges first and thinks never, treats every gate and robot as a challenge. Bouncy, loud, fiercely protective of the little ones.
 - **Catchphrase:** *"Head first. Questions later."*
 - **Power (Mud Sling):** his headbutts bounce off robot armour (Ep 2), so he does what goats do best with mud: he flings it. A golden glob of mud flies straight ahead and splats the first robot it hits; if it misses, it leaves a sticky mud puddle that catches the next robot to roll in. *(Matches the game since 2026-10-19: Mud Sling replaced Headbutt Through; 3 tiles, the puddle lasts 3 seconds.)*
 

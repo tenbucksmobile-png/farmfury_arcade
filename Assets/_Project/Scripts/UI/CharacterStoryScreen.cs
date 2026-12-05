@@ -121,15 +121,15 @@ namespace FarmFuryArcade.UI
         private static readonly Color RowBackgroundColor = new Color(0.97f, 0.94f, 0.86f, 0.92f);
 
         private const string IntroStory =
-            "When the sun goes down on Old MacDonald's farm, the real fight begins.\n\n" +
+            "When the moon rises over Sunflower Hollow, the real fight begins.\n\n" +
             "The Harvest Robots didn't come to smash barns and topple fences — they came for the crops. " +
             "Every stalk of corn, every ripe vegetable, every last grain of wheat: the robots are hauling it " +
             "all away in the dead of night, and by morning it'll be gone for good.\n\n" +
             "So the animals strike back the only way they can — in secret. While the robots patrol the " +
-            "dark fields on their mechanical rounds, the Farm Squad slips between the rows, ducking " +
+            "dark fields on their mechanical rounds, the Farm Fury slips between the rows, ducking " +
             "searchlights and snatching back what's theirs, one crop at a time. Grab a power crop and the " +
             "tables turn — for a few glorious seconds, the hunters become the hunted.\n\n" +
-            "Four fields. One farm. All night to save the harvest.\n\n" +
+            "Seven fields. One farm. All night to save the harvest.\n\n" +
             "Cluck. Chase. Collect. Chaos.";
 
         // "How to Play" tab content — rewritten 2026-09-11 (per direct feedback: this screen is for
