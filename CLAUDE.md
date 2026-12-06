@@ -7055,7 +7055,12 @@ has no moov atom: wait for its ffmpeg to finish or re-run `normalize_video.py <s
   Meta are in `Video/Carousels/<key>/meta_jpg/` (made for worlds/wallpapers/combos this session). Photo carousels go
   through the normal post composer with "Customise post for Facebook and Instagram" on (captions stick there); decline
   the boost offer after scheduling. Next Meta load: 1 Jan 23:00 (robots carousel), then 2 Jan onward (29-day limit).
-- **TikTok:** scheduled to 13 Dec 16:30. Next: 14 Dec onward as the 10-day window allows. Still to delete in the app:
+- **TikTok:** scheduled to 16 Dec 16:30 (14-16 Dec added 6 Dec, incl. Lookbook 14 Dec and Wanted 16 Dec photo carousels
+  from `Carousels/<key>/tiktok_jpg/`, 1080x1920 JPG copies of `vertical/`). Next: 17 Dec onward as the 10-day window allows.
+  Automation notes: the video caption editor takes `insertText` for the first line + a synthetic `paste` for the rest;
+  the PHOTO post editor crashes on synthetic paste/keydown, so type its title + description with real typing/Enter keys.
+  Schedule via `.schedule-picker .Picker__trigger`, `.DatePicker__day`, `.TimePicker__column` buttons; close the time list
+  before clicking toggles. Disclosure: Your brand on every post, AI-generated label on Kling/AI-art posts. Still to delete in the app:
   the Scout Stampede 1 post and the old Trading Cards photo post.
 - **YouTube:** every Short under 10 MB scheduled to 6 Jan. Left for the user (12-17 MB, over the browser upload
   limit): Drifter Reviews 4/5 (22/26 Dec) and Cluck & Bessie Reviews A1/A2/A3/S1/S2/S3 (19/21/24/28/30 Dec, 2 Jan),
@@ -7065,7 +7070,12 @@ has no moov atom: wait for its ffmpeg to finish or re-run `normalize_video.py <s
   `tqmX_-pIW0I`, `LPCnLbJ64F8`, `68zLGbMKUL4`, `hdYHeAFUrh8`, `JQok1_A813g`, `JEdwWuGyiS0` (originals uploaded 2 Dec).
   Before uploading, check the Studio Shorts list for what already exists (each `ytcp-video-row` has `.video` with
   `videoId`, `title`, `timeCreatedSeconds`).
-- **To make:** Sunken City 01-05 and Robot Mothership 01-05 (mornings from 28 Dec), not recorded yet.
+- **To make:** Sunken City 01-05 and Robot Mothership 01-05 (mornings from 28 Dec). Recorded 2026-12-06 (sessions
+  `20261206-163444` Sunken City, 6 levels; `20261206-164607` Mothership, 7 levels; Play Store build, no markers), NOT rendered.
+  The 10 windows, hooks, captions and render command are in `sessions/stampede_sc_ms_picks.txt` (gitignored folder),
+  checked frame by frame. Moments were found by cross-correlating Stampede's `Audio/SFX/*.mp3` against the recording
+  (one-off script, not saved; Gerald's and Woolly's powers don't match their SFX). The Sunken City recording opens with
+  ~66 s of the phone lock screen showing personal notifications: never use that part.
 - **YouTube upload automation that worked (3 Dec):** open the dialog from Create > Upload videos in-page (not by
   navigating) so JS helpers survive; label `ytcp-uploads-dialog input[type=file]` and file_upload to it; fill title/
   description with `execCommand('selectAll')` + `insertText` on `#textbox[contenteditable]`; NOT_MFK radio;
