@@ -11,10 +11,12 @@ namespace FarmFuryArcade.Core
     /// programmatic demand). Parallel to AudioManager: one singleton on GameManagers, owns all SDK
     /// interaction so gameplay code never touches Unity.Services.LevelPlay directly.
     ///
-    /// Every ad request is configured as child-directed (COPPA) — the GDD's "8-45" target audience
-    /// pulls in under-13 users, and treating the whole app as child-directed by default (rather than
-    /// runtime age-gating individual users) was the deliberate, simpler-to-implement-correctly
-    /// choice. SetMetaData calls for this must run before Init, per LevelPlay's own requirement.
+    /// Audience (1.0.2, 2026-12-12, copied from com.farmfury.core 0.5.0 via Stampede 1.0.2): <see cref="childDirected"/>
+    /// on marks every request child-directed (COPPA) with the device id opted out - the original behaviour, for Google
+    /// Play's Families programme / Apple's Kids category. Arcade now targets 13+ (general audience, ads weren't filling
+    /// child-directed), so the scene has it OFF: PrivacyConsent shows Google's consent message (UMP: GDPR / US states,
+    /// only where the region needs it) and, on iOS, Apple's tracking prompt, and LevelPlay starts once that is done.
+    /// SetMetaData calls must run before Init, per LevelPlay's own requirement.
     ///
     /// Rewarded and interstitial ads each auto-reload immediately after being shown/closed, so
     /// IsRewardedAdReady/IsInterstitialAdReady stay accurate for UI to poll before offering a
@@ -44,6 +46,21 @@ namespace FarmFuryArcade.Core
                  "LevelPlay's Test Suite screen automatically once init succeeds, to see each ad " +
                  "network's real load status. Untick to stop it popping up on every launch.")]
         [SerializeField] private bool autoLaunchTestSuite = true;
+
+        [Header("Audience (1.0.2)")]
+        [Tooltip("On: every ad request is child-directed (COPPA), no device id - for a game in Google Play's Families " +
+                 "programme / Apple's Kids category. Off: general audience (13+): Google's consent message (UMP) and, " +
+                 "on iOS, the App Tracking Transparency prompt run first, then ads may be personalised where allowed.")]
+        [SerializeField] private bool childDirected = false;
+
+        [Tooltip("Development builds only: show the consent message as if the device were in the EEA.")]
+        [SerializeField] private bool consentDebugEea;
+
+        [Tooltip("UMP test device hashed id for consentDebugEea (UMP prints it in logcat / the Xcode console).")]
+        [SerializeField] private string consentTestDeviceId;
+
+        /// <summary>True when this game's ads run child-directed (see childDirected).</summary>
+        public bool ChildDirected => childDirected;
 
         [Tooltip("Levels between forced interstitials, per the GDD's 5-8 range.")]
         [SerializeField] private int interstitialLevelInterval = 6;
@@ -94,8 +111,22 @@ namespace FarmFuryArcade.Core
             androidBannerAdUnitId;
 #endif
 
+        protected override void Awake()
+        {
+            base.Awake();
+            if (Instance != this) return;
+            // Awake, so AnalyticsManager (which waits on the same flow) never starts before the audience is known.
+            PrivacyConsent.Begin(childDirected, consentDebugEea, consentTestDeviceId);
+        }
+
         private void Start()
         {
+            PrivacyConsent.WhenReady(InitLevelPlay);
+        }
+
+        private void InitLevelPlay()
+        {
+            if (this == null) return;
             if (string.IsNullOrEmpty(androidAppKey) && string.IsNullOrEmpty(iosAppKey))
             {
                 Debug.LogWarning("[AdManager] No LevelPlay app key configured for either platform — " +
@@ -104,8 +135,25 @@ namespace FarmFuryArcade.Core
             }
 
             // Must run before Init — see class doc comment.
-            LevelPlay.SetMetaData("is_child_directed", "true");
-            LevelPlay.SetMetaData("is_deviceid_optout", "true");
+            if (childDirected)
+            {
+                LevelPlay.SetMetaData("is_child_directed", "true");
+                LevelPlay.SetMetaData("is_deviceid_optout", "true");
+            }
+            else
+            {
+                LevelPlay.SetMetaData("is_child_directed", "false");
+                // Networks that read the IAB TCF string get the full answer from UMP; this is LevelPlay's own flag.
+                if (PrivacyConsent.GdprApplies)
+                {
+                    LevelPlayPrivacySettings.SetGDPRConsent(PrivacyConsent.StorageConsentGiven);
+                }
+                if (!PrivacyConsent.CanRequestAds)
+                {
+                    Debug.LogWarning("[AdManager] The consent answer doesn't allow ad requests; ads stay off this session.");
+                    return;
+                }
+            }
             if (EnableTestSuite)
             {
                 LevelPlay.SetMetaData("is_test_suite", "enable");

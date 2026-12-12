@@ -57,16 +57,49 @@ namespace FarmFuryArcade.Core
             try
             {
                 await UnityServices.InitializeAsync();
-                AnalyticsService.Instance.StartDataCollection();
-                IsInitialized = true;
-#if DEVELOPMENT_BUILD || UNITY_EDITOR
-                Debug.Log($"[AnalyticsManager] Initialized. userId={AnalyticsService.Instance.GetAnalyticsUserID()} " +
-                    $"sessionId={AnalyticsService.Instance.SessionID}");
-#endif
+                PrivacyConsent.WhenReady(ApplyConsent);
+                PrivacyConsent.Changed += ApplyConsent;
             }
             catch (Exception e)
             {
                 Debug.LogWarning($"[AnalyticsManager] Unity Gaming Services init failed: {e.Message}");
+            }
+        }
+
+        protected override void OnDestroy()
+        {
+            base.OnDestroy();
+            PrivacyConsent.Changed -= ApplyConsent;
+        }
+
+        /// <summary>1.0.2 (general audience, as com.farmfury.core 0.5.0): data collection waits for PrivacyConsent
+        /// (started by AdManager) and starts only when the region needs no consent or the user gave it; it stops /
+        /// restarts if they change their answer later. Child-directed: starts at once, as before.</summary>
+        private void ApplyConsent()
+        {
+            if (this == null) return;
+            try
+            {
+                if (PrivacyConsent.AnalyticsAllowed)
+                {
+                    if (IsInitialized) return;
+                    AnalyticsService.Instance.StartDataCollection();
+                    IsInitialized = true;
+#if DEVELOPMENT_BUILD || UNITY_EDITOR
+                    Debug.Log($"[AnalyticsManager] Initialized. userId={AnalyticsService.Instance.GetAnalyticsUserID()} " +
+                        $"sessionId={AnalyticsService.Instance.SessionID}");
+#endif
+                }
+                else
+                {
+                    if (IsInitialized) AnalyticsService.Instance.StopDataCollection();
+                    IsInitialized = false;
+                    Debug.Log("[AnalyticsManager] No analytics consent; data collection off.");
+                }
+            }
+            catch (Exception e)
+            {
+                Debug.LogWarning($"[AnalyticsManager] Consent change failed: {e.Message}");
             }
         }
 

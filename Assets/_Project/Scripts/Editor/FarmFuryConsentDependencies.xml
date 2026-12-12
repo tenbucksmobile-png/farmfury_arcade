@@ -1,0 +1,21 @@
+<dependencies>
+  <!--
+    Google's User Messaging Platform for FarmFuryArcade.Core.PrivacyConsent (copied from com.farmfury.core 0.5.0). Google Mobile Ads
+    (LevelPlay's AdMob adapter) already brings it on both platforms; pinned here so a game without the AdMob adapter
+    still links Runtime/Plugins/iOS/FFConsent.mm and finds the Android classes.
+  -->
+  <androidPackages>
+    <androidPackage spec="com.google.android.ump:user-messaging-platform:3.1.0">
+      <repositories>
+        <repository>https://maven.google.com/</repository>
+      </repositories>
+    </androidPackage>
+  </androidPackages>
+  <iosPods>
+    <iosPod name="GoogleUserMessagingPlatform" minTargetSdk="12.0">
+      <sources>
+        <source>https://github.com/CocoaPods/Specs</source>
+      </sources>
+    </iosPod>
+  </iosPods>
+</dependencies>

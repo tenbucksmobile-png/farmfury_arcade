@@ -102,6 +102,12 @@ namespace FarmFuryArcade.EditorTools
             // instead of needing the same manual answer re-entered every time.
             plist.root.SetBoolean("ITSAppUsesNonExemptEncryption", false);
 
+            // 1.0.2 (general audience): the text of Apple's App Tracking Transparency prompt, which
+            // PrivacyConsent shows after Google's consent message. Without it iOS kills the app the
+            // moment the prompt is requested.
+            plist.root.SetString("NSUserTrackingUsageDescription",
+                "Your data will be used to show you more relevant ads, which keep Farm Fury free to play.");
+
             plist.WriteToFile(plistPath);
             Debug.Log("[IOSPostProcessBuild] Set GADApplicationIdentifier in Info.plist to " +
                       AdMobAppId + " (fixes the GADApplicationVerifyPublisherInitializedCorrectly " +
