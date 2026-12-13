@@ -7048,28 +7048,33 @@ has no moov atom: wait for its ffmpeg to finish or re-run `normalize_video.py <s
 - **Loaded:** YouTube, all ten at 07:30 on their days (titles/descriptions from the plan, not made for kids).
 - **Facebook/Instagram:** loaded 2026-12-03 (20:00 on 18-27 Dec). **TikTok:** not yet (10-day limit).
 
-## Posting status (2026-12-03)
+## Posting status (2026-12-13)
 
-- **Facebook + Instagram:** scheduled to 1 Jan 01:00, every reel captioned (checked in Content > Scheduled), plus photo
-  carousels at 23:00 on 18 Dec (power_reveals), 23 Dec (worlds), 28 Dec (wallpapers), 30 Dec (combos). JPG copies for
-  Meta are in `Video/Carousels/<key>/meta_jpg/` (made for worlds/wallpapers/combos this session). Photo carousels go
-  through the normal post composer with "Customise post for Facebook and Instagram" on (captions stick there); decline
-  the boost offer after scheduling. Next Meta load: 1 Jan 23:00 (robots carousel), then 2 Jan onward (29-day limit).
-- **TikTok:** scheduled to 16 Dec 16:30 (14-16 Dec added 6 Dec, incl. Lookbook 14 Dec and Wanted 16 Dec photo carousels
-  from `Carousels/<key>/tiktok_jpg/`, 1080x1920 JPG copies of `vertical/`). Next: 17 Dec onward as the 10-day window allows.
-  Automation notes: the video caption editor takes `insertText` for the first line + a synthetic `paste` for the rest;
-  the PHOTO post editor crashes on synthetic paste/keydown, so type its title + description with real typing/Enter keys.
-  Schedule via `.schedule-picker .Picker__trigger`, `.DatePicker__day`, `.TimePicker__column` buttons; close the time list
-  before clicking toggles. Disclosure: Your brand on every post, AI-generated label on Kling/AI-art posts. Still to delete in the app:
-  the Scout Stampede 1 post and the old Trading Cards photo post.
-- **YouTube:** every Short under 10 MB scheduled to 6 Jan. Left for the user (12-17 MB, over the browser upload
-  limit): Drifter Reviews 4/5 (22/26 Dec) and Cluck & Bessie Reviews A1/A2/A3/S1/S2/S3 (19/21/24/28/30 Dec, 2 Jan),
-  all 16:30, text from `plans/launch-2026-11-07.html`. YouTube carousel Posts not loaded.
-- **9 YouTube duplicates to delete (awaiting the user's OK):** Watermill Village 02-05 and Sky Islands 01-05 were
-  re-uploaded on 3 Dec although already scheduled. Duplicate IDs: `_5pu8B5YctE`, `L1d5InBPrws`, `1TIPtRT8Wxo`,
-  `tqmX_-pIW0I`, `LPCnLbJ64F8`, `68zLGbMKUL4`, `hdYHeAFUrh8`, `JQok1_A813g`, `JEdwWuGyiS0` (originals uploaded 2 Dec).
-  Before uploading, check the Studio Shorts list for what already exists (each `ytcp-video-row` has `.video` with
-  `videoId`, `title`, `timeCreatedSeconds`).
+Master schedule: `Tools/content-pipeline/plan_launch.py` -> `plans/launch-2026-11-07.html` (runs to 20 Jan).
+
+- **Facebook + Instagram:** scheduled to 11 Jan 01:00; every post captioned on BOTH platforms (checked in Content >
+  Scheduled). Meta time = plan SAST time + 12.5 h (07:30 -> 20:00, 12:00 carousel -> 23:00, 16:30 -> 01:00 next day).
+  Carousels at 23:00 on 18 Dec (power_reveals), 23 Dec (worlds), 28 Dec (wallpapers), 30 Dec (combos), 1 Jan (robots),
+  4 Jan (which_animal); JPG copies in `Video/Carousels/<key>/meta_jpg/`. Captions: `plan_meta.captions()` on
+  `plan_window.json`. Sunken City / Mothership 20:00 slots skipped (not rendered). **Next Meta load: 11 Jan 20:00.**
+  Reel composer gotchas (13 Dec, cost a full redo of 9 reels): click Next for REAL (a JS click drops the caption);
+  switch the FB/IG caption tabs with a REAL click (re-find the tab ref after every upload; a JS tab click shows the IG
+  box but the IG caption is not saved); verify both captions by JS before Next; editing a scheduled FB caption scrambles
+  it (link preview moves the caret) - recreate instead. A missing IG caption is fixable via the row's ... > Manage post >
+  Edit Reel (never press Escape there). Decline boost offers ("Maybe later").
+- **TikTok:** scheduled to 23 Dec 16:30 (17-23 Dec, 17 posts, loaded 13 Dec, plan captions verbatim). Next: 24 Dec
+  onward as the 10-day window allows. Automation notes: the video caption editor takes `insertText` for the first line
+  + a synthetic `paste` for the rest; the PHOTO post editor crashes on synthetic paste/keydown, so type its title +
+  description with real typing/Enter keys. Schedule via `.schedule-picker .Picker__trigger`, `.DatePicker__day`,
+  `.TimePicker__column` buttons; close the time list before clicking toggles. A "Continue to post? ... Post now" popup
+  means the content check isn't done - Cancel and wait, never Post now. Disclosure: Your brand on every post,
+  AI-generated label on Kling/AI-art posts. Still to delete in the app: the Scout Stampede 1 post (10 Dec) and the old
+  Trading Cards photo post (7 Dec). 7 posts from 3 Dec 16:30 to 6 Dec 16:30 got 0 views - check in-app for a For You
+  restriction.
+- **YouTube:** Shorts scheduled to 6 Jan; the 8 review episodes (Drifter Reviews 4/5, Cluck & Bessie A1-A3 / S1-S3)
+  uploaded 13 Dec from `Video/Episodes/meta_upload/` (sub-10 MB copies) and scheduled 16:30, 19 Dec - 2 Jan, not made
+  for kids. The 9 duplicate Shorts (Watermill Village 02-05, Sky Islands 01-05 re-uploaded 3 Dec) deleted 13 Dec.
+  107 Shorts, 38 scheduled. YouTube carousel Posts not loaded.
 - **To make:** Sunken City 01-05 and Robot Mothership 01-05 (mornings from 28 Dec). Recorded 2026-12-06 (sessions
   `20261206-163444` Sunken City, 6 levels; `20261206-164607` Mothership, 7 levels; Play Store build, no markers), NOT rendered.
   The 10 windows, hooks, captions and render command are in `sessions/stampede_sc_ms_picks.txt` (gitignored folder),
