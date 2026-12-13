@@ -509,6 +509,82 @@ EPISODES = {
                 ("bessie_11.9", "…and another friend joins the stampede.", 2.4)]},
         ],
     },
+    # Ep 12 (2026-12-13): Six Lands, the side-on montage. One Kling clip per territory (still from the world's own
+    # Stampede backdrop + the animal's approved Ep 5 / Ep 11 still, then 5 s video; Ep12_Clips/jobs.txt), each stamped
+    # with its land like Ep 8's mazes. 12.7 (the eight at the Mothership door) is a still with a slow push.
+    12: {
+        "name": "ep12_six_lands",
+        "cannonfire": True,
+        "website_only": True,   # same end card as Ep 11
+        "clip_dir": VIDEO_DIR / "Ep12_Clips",
+        "music": THEME,
+        "chase_track": Path(r"C:\Users\Personel\Desktop\FarmFury_Stampede\Assets\_Project\Audio\Music\MeadowRuins.mp3"),
+        "hook": ["SIX", "LANDS"],
+        "shots": [
+            {"file": "ep12_12.1_meadow.mp4", "use": 5.0, "chase_music": True, "hook": ["1", "MEADOW RUINS"],
+             "hook_seconds": 2.6, "sfx": [("Clucky_abiltiy.mp3", 1.6, 0.8), ("Robot_damage.mp3", 2.4, 0.6)], "lines": [
+                ("cluck_12.1", "Meadow Ruins. Easy! …Mostly.", 0.4)]},
+            {"file": "ep12_12.2_tundra.mp4", "use": 5.0, "hook": ["2", "FROZEN TUNDRA"],
+             "sfx": [("Percy_ability.mp3", 0.6, 0.8)], "lines": [("percy_12.2", "Ice. Is. SLIPPERY!", 0.6)]},
+            {"file": "ep12_12.3_watermill.mp4", "use": 5.0, "hook": ["3", "WATERMILL VILLAGE"],
+             "sfx": [("billy_ability.mp3", 2.2, 0.7)], "lines": [
+                ("billy_12.3", "Fish robots. Of course there are fish robots.", 0.4)]},
+            {"file": "ep12_12.4_sky.mp4", "use": 5.0, "hook": ["4", "SKY ISLANDS"], "lines": [
+                ("woolly_12.4", "Don't look down. Okay, I looked.", 0.5)]},
+            {"file": "ep12_12.5_sunken.mp4", "use": 5.0, "hook": ["5", "SUNKEN CITY"],
+             "sfx": [("DuckyTeleport.mp3", 2.0, 0.8)], "lines": [("ducky_12.5", "Finally. A level for ducks.", 0.6)]},
+            {"file": "ep12_12.6_mothership.mp4", "use": 5.0, "hold": 0.4, "hook": ["6", "ROBOT MOTHERSHIP"],
+             "sfx": [("Horace_ability.mp3", 0.8, 0.7)], "lines": [
+                ("gerald_12.6", "Nobody said there'd be FLOATING.", 1.4)]},
+            {"image": "stills/12.7_door.png", "use": 7.4, "push": 0.12, "hook": ["NEXT:", "THE BOSSES"], "hook_at": 4.4,
+             "hook_seconds": 2.6, "sfx": [("RobotSpawn.mp3", 0.2, 0.5)], "lines": [
+                ("bessie_12.7", "Six lands. One door left.", 0.3),
+                ("cluck_12.7", "And something big behind it…", 3.7)]},
+        ],
+    },
+    # Ep 13 "The Bosses" (2026-12-13): wanted posters for the bosses (Kling stills + Kling 3.0 Turbo clips in
+    # Ep13_Clips, see jobs.txt), Bessie's one rule, the Overlord waking, the three paid worlds, and the 13.10 bridge to
+    # Chapter 3. 13.1 / 13.2 open on their still (a slow push) for Bessie's line, then the clip from that same frame.
+    # Boss lines through robot_fx.py (commander / stormbaron / deepdredger / overlord). robot_overlord_13.10 is a
+    # Windows TTS placeholder until an ElevenLabs take exists.
+    13: {
+        "name": "ep13_the_bosses",
+        "cannonfire": True,
+        "website_only": True,   # same end card as Eps 11-12
+        "clip_dir": VIDEO_DIR / "Ep13_Clips",
+        "music": THEME,
+        "chase_track": Path(r"C:\Users\Personel\Desktop\FarmFury_Stampede\Assets\_Project\Audio\Music\Mothership.mp3"),
+        "hook": ["THE", "BOSSES"],
+        "shots": [
+            {"image": "stills/13.1_posters.png", "use": 5.2, "push": 0.05, "hook": True, "hook_seconds": 2.6, "lines": [
+                ("bessie_13.1", "Every land has a boss. Each one takes three good bonks.", 0.2)]},
+            {"file": "ep13_13.1_posters.mp4", "use": 4.8, "lines": [
+                ("cluck_13.1", "Stomp it, roll it, pound it, horseshoe it!", 0.3)]},
+            {"image": "stills/13.2_commander.png", "use": 4.4, "push": 0.06, "chase_music": True,
+             "hook": ["COMMANDER", "MEADOW RUINS"], "sfx": [("RobotSpawn.mp3", 0.1, 0.5)], "lines": [
+                ("bessie_13.2", "The Commander. Calls for backup. Every time.", 0.2)]},
+            {"file": "ep13_13.2_commander.mp4", "use": 5.0, "lines": [
+                ("robot_commander_13.2", "Reinforcements! RE-IN-FORCE-MENTS!", 0.4)]},
+            {"file": "ep13_13.3_stormbaron.mp4", "use": 5.0, "hold": 0.2, "hook": ["STORM BARON", "SKY ISLANDS"], "lines": [
+                ("robot_stormbaron_13.3", "Feeling… a little breezy?", 0.3),
+                ("woolly_13.3", "My HAIR!", 3.1)]},
+            {"file": "ep13_13.4_dredger.mp4", "use": 5.0, "hold": 0.8, "hook": ["DEEP DREDGER", "SUNKEN CITY"], "lines": [
+                ("robot_deepdredger_13.4", "Everything down here… is MINE.", 0.2),
+                ("ducky_13.4", "Dude. Rude.", 3.6)]},
+            {"file": "ep13_13.5_bonk.mp4", "use": 5.0, "hold": 0.3, "hook": ["3 HITS.", "YOU'VE GOT THIS."], "hook_at": 1.6,
+             "sfx": [("Bessie-ability.mp3", 0.3, 0.8), ("Percy_ability.mp3", 1.6, 0.7), ("Robot_damage.mp3", 3.4, 0.6)],
+             "lines": [("bessie_13.5", "Hit it. Let it wobble. Hit it again.", 0.5)]},
+            {"file": "ep13_13.6_overlord.mp4", "use": 5.0, "hold": 0.4, "hook": ["THE ROBOT", "OVERLORD"], "hook_at": 2.4,
+             "lines": [("robot_overlord_13.6", "Little farm animals. Come… and try.", 0.5)]},
+            {"image": "stills/13.7_paidworlds.png", "use": 6.8, "push": 0.1,
+             "hook": ["DUSTBOWL CANYON", "HARVEST FAIRGROUND", "CROP FACTORY"], "hook_at": 2.6, "hook_seconds": 4.0,
+             "lines": [("cluck_13.7", "And after the Mothership?", 0.3),
+                       ("bessie_13.7", "Three more. The Overlord's last hideouts.", 2.6)]},
+            {"file": "ep13_13.10_walls.mp4", "use": 5.0, "hold": 2.8, "hook": ["NEXT:", "CHAPTER 3"], "hook_at": 5.4,
+             "hook_seconds": 2.4, "sfx": [("RobotSpawn.mp3", 0.2, 0.4)], "lines": [
+                ("robot_overlord_13.10", "They run through everything. Then we will build... WALLS.", 0.3)]},
+        ],
+    },
     # Singles (2026-11-03): the standalone Kling character clips, now with the franchise opener, captions and the
     # two-game end card like the episodes. Render with --episode <key> (gs, rc, cc). The square/landscape
     # clips are "fit" (whole picture on a blurred copy); "skip" cuts the ~1s reference sprite each square clip opens
@@ -1708,11 +1784,23 @@ def main():
         chase_len = game_at - chase_at
         # Looped (in case a stretch outlasts the track) but capped with -t: an endless input kept ffmpeg reading
         # long after its atrim had ended, turning a ~2 min render into 10+ min or a hang.
+        # A track shorter than its stretch is looped into a wav first: looping it with -stream_loop inside this
+        # many-input render froze ffmpeg at the loop point (Ep 12: a 24.9 s chase track under a 34.6 s chase).
+        chase_src = Path(ep.get("chase_track", CHASE_MUSIC))
+        if chase_len > 0 and probe_duration(ffmpeg, chase_src) < chase_len + 2:
+            looped = work / "chase_looped.wav"
+            run([ffmpeg, "-v", "error", "-y", "-nostdin", "-stream_loop", "-1", "-i", str(chase_src),
+                 "-t", f"{chase_len + 2:.2f}", "-ar", "48000", "-ac", "2", str(looped)])
+            chase_src = looped
         inputs += ["-stream_loop", "-1", "-t", f"{chase_at + 2:.2f}", "-i", str(ep["music"]),
-                   "-stream_loop", "-1", "-t", f"{max(chase_len, 0) + 2:.2f}", "-i", str(ep.get("chase_track", CHASE_MUSIC)),
+                   "-t", f"{max(chase_len, 0) + 2:.2f}", "-i", str(chase_src),
                    "-t", f"{card_s + 2:.2f}", "-i", str(THEME)]
-        agraph.append(f"[{m1}:a]{level},atrim=0:{chase_at + 0.5:.2f},afade=t=in:d=1,"
-                      f"afade=t=out:st={chase_at - 0.3:.2f}:d=0.8[mu1]")
+        story_bed = chase_at >= 1.0   # the chase can open the episode (Ep 12): then there is no story bed before it
+        if story_bed:
+            agraph.append(f"[{m1}:a]{level},atrim=0:{chase_at + 0.5:.2f},afade=t=in:d=1,"
+                          f"afade=t=out:st={chase_at - 0.3:.2f}:d=0.8[mu1]")
+        else:   # a silent stub (anullsink here stalled the whole render)
+            agraph.append(f"[{m1}:a]{level},atrim=0:0.1,volume=0[mu1]")
         if chase_len > 0:
             agraph.append(f"[{m2}:a]{level},atrim=0:{chase_len + 0.6:.2f},afade=t=in:d=0.5,"
                           f"afade=t=out:st={chase_len - 0.3:.2f}:d=0.8,adelay={int(chase_at * 1000)}|{int(chase_at * 1000)}[mu2]")
@@ -1720,7 +1808,7 @@ def main():
             agraph.append(f"[{m2}:a]anullsink")
         agraph.append(f"[{m3}:a]{level},atrim=0:{card_s + 1:.2f},afade=t=in:d=0.8,"
                       f"adelay={int(end_start * 1000)}|{int(end_start * 1000)}[mu3]")
-        beds = "[mu1][mu2][mu3]" if chase_len > 0 else "[mu1][mu3]"
+        beds = "[mu1]" + ("[mu2]" if chase_len > 0 else "") + "[mu3]"
         agraph.append(f"{beds}amix=inputs={len(beds) // 5}:normalize=0,apad=whole_dur={total:.2f},atrim=0:{total:.2f},volume={MUSIC_GAIN}[mus]")
 
         agraph.append("".join(voice_labels) + f"amix=inputs={len(voice_labels)}:normalize=0,apad,"
@@ -1733,8 +1821,14 @@ def main():
         fade_in = f"fade=t=in:d={ep.get('fade_in', 0.4)}," if ep.get("fade_in", 0.4) else ""   # 0 = start on a full frame
         vgraph.append(f"[{cur}]{fade_in}fade=t=out:st={total - FADE_OUT:.2f}:d={FADE_OUT},format=yuv420p[v]")
 
-        run([ffmpeg, "-v", "error", "-y", *inputs, "-filter_complex", ";".join(vgraph + agraph),
-             "-map", "[v]", "-map", "[a]", "-t", f"{total:.2f}", *VIDEO_OUT, *AUDIO_OUT,
+        # Two passes: the sound mix to a wav, then the picture with that wav. One combined pass froze ffmpeg 9
+        # for good on Ep 12 (each half rendered fine on its own).
+        mix = work / "mix.wav"
+        run([ffmpeg, "-v", "error", "-y", "-nostdin", *inputs, "-filter_complex", ";".join(agraph),
+             "-map", "[a]", "-t", f"{total:.2f}", "-c:a", "pcm_s16le", "-ar", "48000", "-ac", "2", str(mix)])
+        mix_index = inputs.count("-i")
+        run([ffmpeg, "-v", "error", "-y", "-nostdin", *inputs, "-i", str(mix), "-filter_complex", ";".join(vgraph),
+             "-map", "[v]", "-map", f"{mix_index}:a", "-t", f"{total:.2f}", *VIDEO_OUT, *AUDIO_OUT,
              "-movflags", "+faststart", str(out_path)])
     if ep.get("opener", True):
         add_opener(ffmpeg, out_path, final_path)

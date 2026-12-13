@@ -43,6 +43,8 @@ SCALE = 2                 # stills are drawn at 2x so the slow zoom stays smooth
 LEAD, GAP, TAIL = 0.5, 0.35, 0.7
 SCENE_FADE = 0.3
 MUSIC_GAIN = 0.16         # music sits well under the voices
+# Robot file-name codes that need spaces on the caption (robot_deepdredger_13.4 -> THE DEEP DREDGER).
+ROBOT_NAMES = {"stormbaron": "Storm Baron", "deepdredger": "Deep Dredger"}
 SPEAKER_FILL = {"CLUCK": ACCENT_FILL, "BESSIE": (255, 190, 210), "THE COMBINE": (255, 90, 70)}
 
 # Each scene: background, sprites (file, centre x, centre y, height - in 1080x1920 units), zoom
@@ -187,7 +189,7 @@ def build_caption(stem, text, path, center_y=1500):
     check_wording(text)
     text = text.replace("…", "...")   # Bangers has no ellipsis glyph
     parts = stem.split("_")
-    speaker = f"THE {parts[1].upper()}" if parts[0] == "robot" else parts[0].upper()   # robot_drone_2.2 -> THE DRONE
+    speaker = f"THE {ROBOT_NAMES.get(parts[1], parts[1]).upper()}" if parts[0] == "robot" else parts[0].upper()   # robot_drone_2.2 -> THE DRONE
     if speaker == "THE ALL":   # robot_all_4.6, the five robots layered
         speaker = "THE ROBOTS"
     img = Image.new("RGBA", (W, H), (0, 0, 0, 0))

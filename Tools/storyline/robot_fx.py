@@ -50,6 +50,11 @@ FX = {
     "drifter":   f"{pitch(1.05)},vibrato=f=5.5:d=0.45,{robot(0.6, 0.6)},aecho=0.8:0.5:35:0.3",
     # Chapter 2 (Stampede): the Overlord, the Combine's boss. Deep, slow, big hall echo. Tune on the real take.
     "overlord":  f"{pitch(0.74)},{robot(0.8, 0.45, 2048)},aecho=0.8:0.5:70:0.25",
+    # Ep 13 bosses (2026-12-13): Commander = gruff drill-sergeant bark; Storm Baron = airy, crackling, wobbling;
+    # Deep Dredger = low and muffled, as if through water and a hull.
+    "commander": f"{pitch(0.86)},{robot(0.7, 0.55, 1024)},acrusher=bits=10:mix=0.2,aecho=0.8:0.5:40:0.25",
+    "stormbaron": f"{pitch(0.95)},vibrato=f=6:d=0.25,{robot(0.7, 0.5, 512)},acrusher=bits=9:mix=0.2,aecho=0.8:0.5:90:0.3",
+    "deepdredger": f"{pitch(0.8)},{robot(0.7, 0.5, 2048)},lowpass=f=2600,aecho=0.8:0.6:120:0.35",
     "drone":     f"{pitch(1.10)},flanger=delay=1:depth=1.5:speed=2,vibrato=f=8:d=0.08,{robot(0.9, 0.25, 256)},aecho=0.8:0.4:20:0.2",
 }
 
@@ -71,6 +76,7 @@ TTS = {
     "robot_patrol_extra":    ("Microsoft David Desktop", 2, "Flanking procedure engaged. | Partner, go."),
     # Ep 10 (Stampede bridge), placeholders until the ElevenLabs takes exist.
     "robot_combine_10.2":    ("Microsoft David Desktop", -1, "Overlord. | The farm. | fought back."),
+    "robot_overlord_13.10":  ("Microsoft David Desktop", -2, "They run through everything. | Then we will build. | | WALLS."),
     "robot_overlord_10.2":   ("Microsoft David Desktop", -2, "Then bring me | the farm."),
 }
 ERROR_LINE = "ERROR. | ERROR. | GOLDEN | PROTOCOL | NOT FOUND."
