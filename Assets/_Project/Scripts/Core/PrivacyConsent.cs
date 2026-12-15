@@ -25,7 +25,9 @@ namespace FarmFuryArcade.Core
     /// </summary>
     public static class PrivacyConsent
     {
-        public enum Stage { NotStarted, Gathering, Ready }
+        /// <summary>AwaitingAudience (core 0.6.0): a mixed-audience game has not yet asked the player's age; everything
+        /// that waits on <see cref="WhenReady"/> stays queued until the game calls <see cref="Begin"/>.</summary>
+        public enum Stage { NotStarted, AwaitingAudience, Gathering, Ready }
 
         public const float TimeoutSeconds = 12f;
 
@@ -39,16 +41,26 @@ namespace FarmFuryArcade.Core
         private static readonly ConcurrentQueue<Action> MainThread = new();
         private static float _deadline;
 
+        /// <summary>Mixed audience (core 0.6.0): holds ads and analytics until the game knows the player's age and calls
+        /// <see cref="Begin"/> (child-directed for a child, the consent flow for everyone else). Call before anything
+        /// uses <see cref="WhenReady"/>; ignored once the flow has started.</summary>
+        public static void AwaitAudience()
+        {
+            if (Status == Stage.NotStarted) Status = Stage.AwaitingAudience;
+        }
+
         /// <summary>Starts the flow once; later calls are ignored.</summary>
         /// <param name="debugEea">Development builds only: pretend the device is in the EEA so the GDPR message shows.</param>
         /// <param name="testDeviceHashedId">UMP test device id (printed by UMP in logcat / the Xcode console).</param>
         public static void Begin(bool childDirected, bool debugEea = false, string testDeviceHashedId = null)
         {
-            if (Status != Stage.NotStarted) return;
+            if (Status != Stage.NotStarted && Status != Stage.AwaitingAudience) return;
             ChildDirected = childDirected;
             if (childDirected || Application.isEditor)
             {
-                Status = Stage.Ready;
+                // Through Finish, so anything queued while the age was unknown runs now.
+                Status = Stage.Gathering;
+                Finish();
                 return;
             }
 #if !(DEVELOPMENT_BUILD)
@@ -73,7 +85,7 @@ namespace FarmFuryArcade.Core
         public static void WhenReady(Action action)
         {
             if (action == null) return;
-            if (Status != Stage.Gathering) { action(); return; }
+            if (Status != Stage.Gathering && Status != Stage.AwaitingAudience) { action(); return; }
             Waiting.Add(action);
         }
 
