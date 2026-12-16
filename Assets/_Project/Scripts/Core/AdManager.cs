@@ -300,7 +300,13 @@ namespace FarmFuryArcade.Core
         /// the session, since nothing ever re-enables it). This timeout guarantees onResult always
         /// fires, so any caller that reacts to it (re-enabling its button in the false case) can no
         /// longer get stuck.</summary>
-        private const float RewardedAdTimeoutSeconds = 8f;
+        /// Since 2026-12-16 (as core 0.6.1 / Stampede): an ad gets AdOpenTimeoutSeconds to start showing (OnAdDisplayed),
+        /// then AdMaxShowSeconds to close - the old single 8 s timeout also ran while a 15-30 s video played. All
+        /// timers count only time the game is running (AdTimeoutFallback).
+        private const float AdOpenTimeoutSeconds = 8f;
+        private const float AdMaxShowSeconds = 150f;
+        private const float LateRewardGraceSeconds = 1.5f;
+        private const float MaxTimeoutStep = 0.1f;
 
         /// <summary>Shows a rewarded ad if one's ready. onResult fires exactly once, always — true
         /// only if LevelPlay actually granted the reward (OnAdRewarded); false if the ad was closed
@@ -317,8 +323,15 @@ namespace FarmFuryArcade.Core
             }
 
             bool rewarded = false;
+            bool closed = false;
             bool resolved = false;
             Coroutine timeoutRoutine = null;
+
+            void Watch(float seconds)
+            {
+                if (timeoutRoutine != null) { StopCoroutine(timeoutRoutine); }
+                timeoutRoutine = StartCoroutine(AdTimeoutFallback(() => Resolve(rewarded), seconds));
+            }
 
             void Resolve(bool result)
             {
@@ -329,6 +342,8 @@ namespace FarmFuryArcade.Core
                 resolved = true;
                 _rewardedAd.OnAdRewarded -= HandleRewarded;
                 _rewardedAd.OnAdClosed -= HandleClosed;
+                _rewardedAd.OnAdDisplayed -= HandleDisplayed;
+                _rewardedAd.OnAdDisplayFailed -= HandleDisplayFailed;
                 if (timeoutRoutine != null)
                 {
                     StopCoroutine(timeoutRoutine);
@@ -342,12 +357,25 @@ namespace FarmFuryArcade.Core
                 onResult?.Invoke(result);
             }
 
-            void HandleRewarded(LevelPlayAdInfo info, LevelPlayReward reward) => rewarded = true;
-            void HandleClosed(LevelPlayAdInfo info) => Resolve(rewarded);
+            void HandleRewarded(LevelPlayAdInfo info, LevelPlayReward reward)
+            {
+                rewarded = true;
+                if (closed) { Resolve(true); }   // the reward came after the close
+            }
+            // LevelPlay doesn't promise OnAdRewarded arrives before OnAdClosed: a close waits briefly for it.
+            void HandleClosed(LevelPlayAdInfo info)
+            {
+                closed = true;
+                if (rewarded) { Resolve(true); } else { Watch(LateRewardGraceSeconds); }
+            }
+            void HandleDisplayed(LevelPlayAdInfo info) => Watch(AdMaxShowSeconds);
+            void HandleDisplayFailed(LevelPlayAdInfo info, LevelPlayAdError error) => Resolve(false);
 
             _rewardedAd.OnAdRewarded += HandleRewarded;
             _rewardedAd.OnAdClosed += HandleClosed;
-            timeoutRoutine = StartCoroutine(RewardedAdTimeoutFallback(() => Resolve(false)));
+            _rewardedAd.OnAdDisplayed += HandleDisplayed;
+            _rewardedAd.OnAdDisplayFailed += HandleDisplayFailed;
+            Watch(AdOpenTimeoutSeconds);
             try
             {
                 _rewardedAd.ShowAd(placementName: placementName);
@@ -360,9 +388,20 @@ namespace FarmFuryArcade.Core
             }
         }
 
-        private System.Collections.IEnumerator RewardedAdTimeoutFallback(System.Action onTimeout)
+        // Counts only time the game is actually running (unscaled: the game is frozen, timeScale 0, behind the ad).
+        // On Android the ad is its own activity and Unity is stopped while it shows; LevelPlay's callbacks
+        // (displayed / rewarded / closed) queue until Unity resumes. A wall-clock wait (WaitForSecondsRealtime) had
+        // long expired by then, fired on the first resumed frame - ahead of the queued callbacks - and resolved the
+        // ad as failed: the reward was dropped (found in Cannonfire 2026-12-16, fixed there in core 0.6.1). Each
+        // frame adds at most MaxTimeoutStep, so the jump across the pause counts as one short step.
+        private System.Collections.IEnumerator AdTimeoutFallback(System.Action onTimeout, float seconds)
         {
-            yield return new WaitForSecondsRealtime(RewardedAdTimeoutSeconds);
+            float elapsed = 0f;
+            while (elapsed < seconds)
+            {
+                yield return null;
+                elapsed += Mathf.Min(Time.unscaledDeltaTime, MaxTimeoutStep);
+            }
             onTimeout?.Invoke();
         }
 
@@ -444,6 +483,7 @@ namespace FarmFuryArcade.Core
                 resolved = true;
                 _interstitialAd.OnAdClosed -= HandleClosed;
                 _interstitialAd.OnAdDisplayFailed -= HandleDisplayFailed;
+                _interstitialAd.OnAdDisplayed -= HandleDisplayed;
                 if (timeoutRoutine != null)
                 {
                     StopCoroutine(timeoutRoutine);
@@ -459,9 +499,17 @@ namespace FarmFuryArcade.Core
                 Resolve();
             }
             void HandleDisplayFailed(LevelPlayAdInfo info, LevelPlayAdError error) => Resolve();
+            void HandleDisplayed(LevelPlayAdInfo info) => StartWatch(AdMaxShowSeconds);
+
+            void StartWatch(float seconds)
+            {
+                if (timeoutRoutine != null) { StopCoroutine(timeoutRoutine); }
+                timeoutRoutine = StartCoroutine(AdTimeoutFallback(Resolve, seconds));
+            }
 
             _interstitialAd.OnAdClosed += HandleClosed;
             _interstitialAd.OnAdDisplayFailed += HandleDisplayFailed;
+            _interstitialAd.OnAdDisplayed += HandleDisplayed;
             // Same class of gap ShowRewardedAd's own RewardedAdTimeoutSeconds already closed
             // (found 2026-09-08 while investigating an Editor Play-mode report that an interstitial
             // "won't let me close it") — mediation SDKs generally have no real native ad surface to
@@ -470,7 +518,7 @@ namespace FarmFuryArcade.Core
             // (which wraps this whole call) never lifts and the game is stuck with nothing to
             // click, indistinguishable from "the ad won't close." This guarantees onReady always
             // fires within InterstitialAdTimeoutSeconds regardless of what the SDK does.
-            timeoutRoutine = StartCoroutine(InterstitialAdTimeoutFallback(Resolve));
+            StartWatch(AdOpenTimeoutSeconds);
             try
             {
                 _interstitialAd.ShowAd();
@@ -483,14 +531,6 @@ namespace FarmFuryArcade.Core
                 Debug.LogError($"[AdManager] Interstitial ShowAd threw: {e}");
                 Resolve();
             }
-        }
-
-        private const float InterstitialAdTimeoutSeconds = 8f;
-
-        private System.Collections.IEnumerator InterstitialAdTimeoutFallback(System.Action onTimeout)
-        {
-            yield return new WaitForSecondsRealtime(InterstitialAdTimeoutSeconds);
-            onTimeout?.Invoke();
         }
 
         // ---- Banner ------------------------------------------------------------------------------
