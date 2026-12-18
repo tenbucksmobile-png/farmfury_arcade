@@ -1565,6 +1565,137 @@ def prerender_base(ffmpeg, work, inputs, vgraph, durs, card_s):
     return base
 
 
+# Chapter 3, "The Siege" (Eps 14-17, Cannonfire), 2026-12-18. Outline: FarmFury_Saga_Story_Arc.md > Chapter 3.
+# Art: Ep14-17_Clips/stills (Kling Image 3.0, 1 credit each), C15_Clips (two Kling 3.0 Turbo clips) and reused
+# Ep05 / Ep10 / Ep12 / Ep13 clips; the how-to-play shots are real Cannonfire gameplay (scrcpy, 16 Dec), "gx" = where
+# the crop sits across the landscape frame (0 = the cannon side). Voices: the *_a takes generated 2026-12-15; the
+# Overlord is the stock "Brian" voice through robot_fx.py. Cluck's closing line is "Pull! Aim! TOPPLE!" (cluck_pat).
+CF_SESSION = Path(r"C:\Users\Personel\Desktop\FarmFury\tools\review\sessions\ff-20261216-180845\video.mp4")
+CF_SFX = Path(r"C:\Users\Personel\Desktop\FarmFury\unity\Assets\Audio")
+C15 = VIDEO_DIR / "C15_Clips"
+
+
+def _cf(start, use, where, lines=(), **kw):
+    """where: gx (a float, full-height crop) or a gbox tuple (centre x, top, height, aspect) for a close crop."""
+    pos = {"gbox": where} if isinstance(where, tuple) else {"gx": where}
+    return {"gameplay": (start, use), "src": CF_SESSION, **pos, "lines": list(lines), **kw}
+
+
+EPISODES.update({
+    14: {
+        "name": "ep14_they_built_walls",
+        "cannonfire": True,
+        "website_only": True,
+        "clip_dir": VIDEO_DIR / "Ep14_Clips",
+        "music": THEME,
+        "chase_track": Path(r"C:\Users\Personel\Desktop\FarmFury_Stampede\Assets\_Project\Audio\Music\Mothership.mp3"),
+        "hook": ["THEY BUILT", "WALLS"],
+        "shots": [
+            {"path": VIDEO_DIR / "Ep10_Clips" / "ep10_10.7_stampede.mp4", "use": 2.6, "hook": True, "hook_seconds": 2.4,
+             "lines": []},
+            {"image": "stills/c15a_cluck_wall.png", "use": 4.6, "push": 0.08, "lines": [
+                ("cluck_14.1-14.2_a", "Okay, team, full speed, straight thro- ...oh.", 0.2)]},
+            {"path": C15 / "c15a_bounce.mp4", "skip": 1.2, "use": 3.8, "sfx": [("Robot_damage.mp3", 1.3, 0.5)],
+             "lines": []},
+            {"image": "stills/c15a_percy.png", "use": 3.0, "push": 0.08, "lines": [
+                ("percy_14.3_a", "Nope. Can't roll with THAT.", 0.3)]},
+            {"path": VIDEO_DIR / "Ep13_Clips" / "ep13_13.10_walls.mp4", "use": 3.1, "chase_music": True,
+             "sfx": [("RobotSpawn.mp3", 0.2, 0.4)], "lines": [
+                ("bessie_14.4_a", "While we marched... they built.", 0.2)]},
+            {"path": VIDEO_DIR / "Ep12_Clips" / "ep12_12.2_tundra.mp4", "use": 1.6, "hook": ["FROZEN TUNDRA"],
+             "hook_at": 0.0, "hook_seconds": 1.1, "lines": []},
+            {"path": VIDEO_DIR / "Ep12_Clips" / "ep12_12.3_watermill.mp4", "use": 1.6, "hook": ["WATERMILL VILLAGE"],
+             "hook_at": 0.0, "hook_seconds": 1.1, "lines": []},
+            {"path": VIDEO_DIR / "Ep12_Clips" / "ep12_12.4_sky.mp4", "use": 1.6, "hook": ["SKY ISLANDS"],
+             "hook_at": 0.0, "hook_seconds": 1.1, "lines": []},
+            {"path": VIDEO_DIR / "Ep13_Clips" / "ep13_13.6_overlord.mp4", "use": 4.0, "lines": [
+                ("robot_overlord_14.5", "No more running. Let them knock.", 0.5)]},
+            {"image": "stills/c15a_bessie.png", "use": 6.2, "push": 0.12, "hook": ["NEXT:", "THE FARM CANNON"],
+             "hook_at": 4.0, "hook_seconds": 2.2, "lines": [
+                ("bessie_14.6_a", "If we can't go through it...", 0.3),
+                ("cluck_14.6_a", "...we go OVER it!", 2.3)]},
+        ],
+    },
+    15: {
+        "name": "ep15_the_farm_cannon",
+        "cannonfire": True,
+        "website_only": True,
+        "clip_dir": VIDEO_DIR / "Ep15_Clips",
+        "music": THEME,
+        "hook": ["THE FARM", "CANNON"],
+        "shots": [
+            {"image": "stills/c15b_workshop.png", "use": 4.4, "push": 0.06, "hook": True, "hook_seconds": 2.4, "lines": [
+                ("gerald_15.1_a", "Left. LEFT. My other left.", 0.3)]},
+            {"image": "stills/15.2_billy.png", "use": 2.8, "push": 0.08, "lines": [
+                ("billy_15.2_a", "Head first. Questions later.", 0.3)]},
+            {"path": C15 / "c15c_fire.mp4", "skip": 1.0, "use": 4.0, "sfx": [(CF_SFX / "CannonShot.mp3", 1.6, 0.7)],
+             "lines": []},
+            {"path": VIDEO_DIR / "Ep05_Clips" / "ep05_6.2_circle.mp4", "use": 5.0, "hold": 2.4,
+             "sfx": [("PowerReady.mp3", 0.3, 0.6)], "lines": [
+                ("bessie_15.3_a", "The bigger the walls, the bigger our powers.", 0.2),
+                ("woolly_15.3_a", "Ooh. I feel... extra fluffy.", 3.6)]},
+            _cf(361.5, 4.3, (0.30, 0.30, 0.68, 1.1), [("bessie_15.4_a", "Pull back to aim. Further back, further it flies.", 0.3)],
+                hook=["PULL BACK", "TO AIM"], hook_at=0.1, hook_seconds=2.0),
+            _cf(262.0, 4.5, (0.62, 0.30, 0.68, 1.1), [("cluck_15.5_a", "Tap in the air... and CHAOS!", 0.3)],
+                hook=["TAP!"], hook_at=1.6, hook_seconds=1.4),
+            _cf(366.5, 3.4, (0.68, 0.30, 0.68, 1.1), [("bessie_cf_gravity_a", "One good hit. Gravity does the rest.", 0.3)],
+                hold=2.6, hook=["NEXT:", "THREE ON THE CANNON"], hook_at=3.5, hook_seconds=2.4),
+        ],
+    },
+    16: {
+        "name": "ep16_three_on_the_cannon",
+        "cannonfire": True,
+        "website_only": True,
+        "clip_dir": VIDEO_DIR / "Ep16_Clips",
+        "music": THEME,
+        "hook": ["THREE ON", "THE CANNON"],
+        "shots": [
+            {"image": "stills/16.1_trio.png", "use": 4.0, "push": 0.07, "hook": True, "hook_seconds": 2.4, "lines": [
+                ("bessie_16.1_a", "Three of us per fortress. Choose well.", 0.9)]},
+            _cf(304.5, 2.6, 0.42, hook=["PICK", "YOUR THREE"], hook_at=0.1, hook_seconds=2.3),
+            _cf(426.0, 4.0, (0.60, 0.30, 0.68, 1.1), [("bessie_cf_stone_a", "Stone? That's mine.", 0.2)]),
+            _cf(127.5, 3.0, (0.66, 0.30, 0.68, 1.1), [("percy_16.3_a", "Boing, boing, BOING!", 0.2)]),
+            {"image": "stills/16.4_ducky.png", "use": 3.0, "push": 0.1, "lines": [
+                ("ducky_16.4_a", "Just go with the flow, dude.", 0.4)]},
+            _cf(370.5, 3.0, 0.5, [("cluck_16.5_a", "There's MORE?!", 1.3)]),
+            _cf(435.5, 4.8, (0.62, 0.30, 0.68, 1.1), [("bessie_16.6_a", "One launch, one fortress... and a friend joins in.", 0.3)],
+                hold=2.2, hook=["NEXT:", "THE KEEPS"], hook_at=5.0, hook_seconds=2.0),
+        ],
+    },
+    17: {
+        "name": "ep17_the_keeps",
+        "cannonfire": True,
+        "website_only": True,
+        "clip_dir": VIDEO_DIR / "Ep17_Clips",
+        "music": THEME,
+        "chase_track": Path(r"C:\Users\Personel\Desktop\FarmFury_Stampede\Assets\_Project\Audio\Music\Mothership.mp3"),
+        "hook": ["THE", "KEEPS"],
+        "shots": [
+            {"path": VIDEO_DIR / "Ep13_Clips" / "ep13_13.2_commander.mp4", "use": 2.4, "hook": True, "hook_seconds": 1.9,
+             "lines": [("bessie_17.1_a", "Every land has a keep. Every keep has a boss.", 0.3)]},
+            {"path": VIDEO_DIR / "Ep13_Clips" / "ep13_13.3_stormbaron.mp4", "use": 1.6, "hook": ["STORM BARON"],
+             "hook_at": 0.0, "hook_seconds": 1.1, "lines": []},
+            {"path": VIDEO_DIR / "Ep13_Clips" / "ep13_13.4_dredger.mp4", "use": 1.6, "hook": ["DEEP DREDGER"],
+             "hook_at": 0.0, "hook_seconds": 1.1, "lines": []},
+            {"path": VIDEO_DIR / "Ep13_Clips" / "ep13_13.5_bonk.mp4", "use": 5.0, "sfx": [("Robot_damage.mp3", 1.0, 0.5)],
+             "lines": [("bessie_17.2_a", "Bosses don't fall easy. Bring the tower down under them.", 0.4)]},
+            {"image": "stills/17.3_horace.png", "use": 3.6, "push": 0.1, "sfx": [("Horace_ability.mp3", 0.1, 0.8)],
+             "lines": [("horace_17.3_a", "Two horseshoes. Two ringers.", 0.4)]},
+            {"image": "stills/17.4_mothership.png", "use": 2.6, "push": 0.08, "chase_music": True,
+             "hook": ["THE", "MOTHERSHIP"], "hook_at": 0.2, "hook_seconds": 2.2, "lines": []},
+            {"path": VIDEO_DIR / "Ep13_Clips" / "ep13_13.6_overlord.mp4", "use": 3.2, "lines": [
+                ("robot_overlord_17.4", "Build HIGHER.", 0.5)]},
+            {"image": "stills/13.7_paidworlds.png", "use": 4.2, "push": 0.1,
+             "hook": ["DUSTBOWL CANYON", "HARVEST FAIRGROUND", "CROP FACTORY"], "hook_at": 0.3, "hook_seconds": 3.8,
+             "lines": [("cluck_17.5_a", "Canyons, fairgrounds, FACTORIES?", 0.3)]},
+            {"path": C15 / "c15c_fire.mp4", "use": 5.0, "hold": 1.2, "sfx": [(CF_SFX / "CannonShot.mp3", 2.9, 0.7)],
+             "lines": [("bessie_17.6_a", "Load her up.", 0.2),
+                       ("cluck_pat_a", "Pull! Aim! TOPPLE!", 2.9)]},
+        ],
+    },
+})
+
+
 def main():
     args = sys.argv[1:]
     if "--wrap" in args:   # python make_episode.py --wrap <video> [<video> ...]
@@ -1617,8 +1748,11 @@ def main():
                 inputs += ["-ss", f"{g_start:.2f}", "-t", f"{use:.2f}", "-i", str(shot.get("src", ep.get("gameplay")))]
                 # Stampede footage ("stampede": True) needs its own crop: its controls span the whole bottom edge and the
                 # coin counter sits at the top (same crop as make_gameplay_short.py --game stampede).
-                gcrop = ("crop=ih*0.757*1.45:ih*0.757:(iw-ih*0.757*1.45)/2:ih*0.035" if shot.get("stampede")
-                         else f"crop=ih*{CROP_ASPECT}:ih:(iw-ih*{CROP_ASPECT})/2:0")
+                gb = shot.get("gbox")   # (centre x 0-1, top 0-1, height 0-1, aspect w/h): a close crop for landscape Cannonfire
+                gcrop = (f"crop=ih*{gb[2]}*{gb[3]}:ih*{gb[2]}:max(0\\,min(iw-ih*{gb[2]}*{gb[3]}\\,iw*{gb[0]}-ih*{gb[2]}*{gb[3]}/2)):ih*{gb[1]}"
+                         if gb else
+                         "crop=ih*0.757*1.45:ih*0.757:(iw-ih*0.757*1.45)/2:ih*0.035" if shot.get("stampede")
+                         else f"crop=ih*{CROP_ASPECT}:ih:(iw-ih*{CROP_ASPECT})*{shot.get('gx', 0.5):.3f}:0")   # "gx": 0 = left edge (the cannon), 1 = right edge (Chapter 3, 2026-12-18)
                 vgraph.append(f"[{i}:v]trim=0:{use},setpts=PTS-STARTPTS,"
                               f"{gcrop},setsar=1,split[gb{i}][gf{i}];"
                               f"[gb{i}]scale={W}:{H}:force_original_aspect_ratio=increase,crop={W}:{H},"
